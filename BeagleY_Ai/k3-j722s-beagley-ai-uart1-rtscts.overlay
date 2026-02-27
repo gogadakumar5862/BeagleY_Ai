@@ -1,0 +1,31 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "ti,j722s";
+
+    fragment@0 {
+        target = <&main_uart1>;
+        __overlay__ {
+            status = "okay";
+            pinctrl-names = "default";
+            pinctrl-0 = <&main_uart1_rtscts_pins>;
+            rts-cts;
+        };
+    };
+
+    fragment@1 {
+        target = <&pinctrl_main>;
+        __overlay__ {
+            main_uart1_rtscts_pins: main-uart1-rtscts-pins {
+                pinctrl-single,pins = <
+                    0x1ac 0x50002    /* UART1_TXD */
+                    0x1b0 0x10002    /* UART1_RXD */
+                    0x1a8 0x10002    /* UART1_CTSn */
+                    0x1b4 0x50002    /* UART1_RTSn */
+                >;
+            };
+        };
+    };
+};
+

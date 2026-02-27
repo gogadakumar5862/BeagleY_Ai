@@ -1,0 +1,1 @@
+start tee /sys/class/remoteproc/remoteproc2/state

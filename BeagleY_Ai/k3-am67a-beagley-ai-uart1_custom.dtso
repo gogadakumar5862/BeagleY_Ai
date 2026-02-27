@@ -1,0 +1,21 @@
+/dts-v1/;
+/plugin/;
+
+&main_uart1 {
+    status = "okay";
+    pinctrl-names = "default";
+    pinctrl-0 = <&my_custom_uart1_pins>;
+};
+
+&main_pmx0 {
+    my_custom_uart1_pins: my-custom-uart1-pins {
+        pinctrl-single,pins = <
+            0x01ac 0x00000032  /* UART1_RXD: input, mode 2 */
+            0x01b0 0x00000016  /* UART1_TXD: output, mode 2 */
+            0x01b4 0x00000016  /* UART1_RTSn: output, mode 2 */
+            0x01b8 0x00000032  /* UART1_CTSn: input, mode 2 */
+        >;
+        bootph-all;
+    };
+};
+

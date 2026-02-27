@@ -1,0 +1,1 @@
+cmd_/home/beagle/rp_msg_sample/Module.symvers :=  sed 's/ko$$/o/'  /home/beagle/rp_msg_sample/modules.order | scripts/mod/modpost -m      -o /home/beagle/rp_msg_sample/Module.symvers -e -i Module.symvers -T - 

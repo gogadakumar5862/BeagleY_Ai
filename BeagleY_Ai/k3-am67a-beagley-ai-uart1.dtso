@@ -1,0 +1,9 @@
+/dts-v1/;
+/plugin/;
+
+&main_uart1 {
+    status = "okay";
+    pinctrl-names = "default";
+    pinctrl-0 = <&main_uart1_pins_default>;
+};
+

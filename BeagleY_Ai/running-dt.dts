@@ -1,0 +1,4926 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x02>;
+	model = "BeagleBoard.org BeagleY-AI";
+	#size-cells = <0x02>;
+	interrupt-parent = <0x01>;
+	compatible = "beagle,am67a-beagley-ai\0ti,j722s";
+
+	hat-19-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x8c>;
+		gpio-line-names = "GPIO10";
+		beagle-gpio-pi = "GPIO10";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x03 0x00>;
+	};
+
+	hat-15-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x82>;
+		gpio-line-names = "GPIO22";
+		beagle-gpio-pi = "GPIO22";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x29 0x00>;
+	};
+
+	cooling_fan {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xc0>;
+		cooling-levels = <0x00 0x4b 0x7d 0xaf 0xfa>;
+		cooling-max-state = <0x03>;
+		interrupts = <0x16 0x02>;
+		interrupt-parent = <0x36>;
+		compatible = "pwm-fan";
+		status = "okay";
+		pulses-per-revolution = <0x02>;
+		phandle = <0x58>;
+		pwms = <0xc1 0x00 0x9c40 0x00>;
+		cooling-min-state = <0x00>;
+		#cooling-cells = <0x02>;
+		fan-supply = <0x11>;
+	};
+
+	hat-32-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa3>;
+		gpio-line-names = "GPIO12";
+		beagle-gpio-pi = "GPIO12";
+		compatible = "gpio-single";
+		gpios = <0x36 0x10 0x00>;
+	};
+
+	hat-12-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x7d>;
+		gpio-line-names = "GPIO18";
+		beagle-gpio-pi = "GPIO18";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0b 0x00>;
+	};
+
+	hat-33-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa7>;
+		gpio-line-names = "GPIO13";
+		beagle-gpio-pi = "GPIO13";
+		compatible = "gpio-single";
+		gpios = <0x36 0x12 0x00>;
+	};
+
+	hat-08-uart1-txd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x71>;
+		gpio-line-names = "GPIO14";
+		beagle-gpio-pi = "GPIO14";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0e 0x00>;
+	};
+
+	l2-cache0 {
+		cache-size = <0x80000>;
+		cache-level = <0x02>;
+		cache-sets = <0x200>;
+		cache-unified;
+		compatible = "cache";
+		cache-line-size = <0x40>;
+		phandle = <0x5f>;
+	};
+
+	hat-35-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xab>;
+		gpio-line-names = "GPIO19";
+		beagle-gpio-pi = "GPIO19";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0c 0x00>;
+	};
+
+	hat-38-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xb2>;
+		gpio-line-names = "GPIO20";
+		beagle-gpio-pi = "GPIO20";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0a 0x00>;
+	};
+
+	regulator-2 {
+		regulator-max-microvolt = <0x325aa0>;
+		regulator-boot-on;
+		regulator-always-on;
+		regulator-min-microvolt = <0x325aa0>;
+		regulator-name = "vdd_3v3";
+		compatible = "regulator-fixed";
+		phandle = <0x12>;
+		vin-supply = <0x11>;
+	};
+
+	hat-26-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x9a>;
+		gpio-line-names = "GPIO7";
+		beagle-gpio-pi = "GPIO7";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x09 0x00>;
+	};
+
+	regulator-vsys-io-1v8 {
+		regulator-max-microvolt = <0x1b7740>;
+		regulator-boot-on;
+		regulator-always-on;
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-name = "vsys_io_1v8";
+		compatible = "regulator-fixed";
+		phandle = <0x19d>;
+	};
+
+	hat-08-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x74>;
+		gpio-line-names = "GPIO14";
+		beagle-gpio-pi = "GPIO14";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0e 0x00>;
+	};
+
+	hat-29-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x9f>;
+		gpio-line-names = "GPIO5";
+		beagle-gpio-pi = "GPIO5";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0f 0x00>;
+	};
+
+	hat-22-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x93>;
+		gpio-line-names = "GPIO25";
+		beagle-gpio-pi = "GPIO25";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x2a 0x00>;
+	};
+
+	hat-35-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xaa>;
+		gpio-line-names = "GPIO19";
+		beagle-gpio-pi = "GPIO19";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0c 0x00>;
+	};
+
+	hat-31-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa0>;
+		gpio-line-names = "GPIO6";
+		beagle-gpio-pi = "GPIO6";
+		compatible = "gpio-single";
+		gpios = <0x36 0x11 0x00>;
+	};
+
+	hat-16-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x87>;
+		gpio-line-names = "GPIO23";
+		beagle-gpio-pi = "GPIO23";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x07 0x00>;
+	};
+
+	hat-08-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x73>;
+		gpio-line-names = "GPIO14";
+		beagle-gpio-pi = "GPIO14";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0e 0x00>;
+	};
+
+	hat-37-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xb1>;
+		gpio-line-names = "GPIO26";
+		beagle-gpio-pi = "GPIO26";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x24 0x00>;
+	};
+
+	hat-29-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x9e>;
+		gpio-line-names = "GPIO5";
+		beagle-gpio-pi = "GPIO5";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0f 0x00>;
+	};
+
+	clock-cmnrefclk {
+		#clock-cells = <0x00>;
+		clock-frequency = <0x00>;
+		compatible = "fixed-clock";
+		phandle = <0x66>;
+	};
+
+	hat-37-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xaf>;
+		gpio-line-names = "GPIO26";
+		beagle-gpio-pi = "GPIO26";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x24 0x00>;
+	};
+
+	hat-08-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x72>;
+		gpio-line-names = "GPIO14";
+		beagle-gpio-pi = "GPIO14";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0e 0x00>;
+	};
+
+	hat-22-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x92>;
+		gpio-line-names = "GPIO25";
+		beagle-gpio-pi = "GPIO25";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x2a 0x00>;
+	};
+
+	hat-24-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x99>;
+		gpio-line-names = "GPIO8";
+		beagle-gpio-pi = "GPIO8";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x00 0x00>;
+	};
+
+	hat-16-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x86>;
+		gpio-line-names = "GPIO23";
+		beagle-gpio-pi = "GPIO23";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x07 0x00>;
+	};
+
+	hat-37-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xb0>;
+		gpio-line-names = "GPIO26";
+		beagle-gpio-pi = "GPIO26";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x24 0x00>;
+	};
+
+	hat-13-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x7f>;
+		gpio-line-names = "GPIO27";
+		beagle-gpio-pi = "GPIO27";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x21 0x00>;
+	};
+
+	thermal-zones {
+		phandle = <0x18d>;
+
+		main0-thermal {
+			polling-delay = <0x1f4>;
+			polling-delay-passive = <0xfa>;
+			thermal-sensors = <0x56 0x00>;
+			phandle = <0x18e>;
+
+			trips {
+
+				trip-active2 {
+					temperature = <0xea60>;
+					hysteresis = <0x2710>;
+					type = "active";
+					phandle = <0x5a>;
+				};
+
+				trip-active0 {
+					temperature = <0x9c40>;
+					hysteresis = <0x1388>;
+					type = "active";
+					phandle = <0x57>;
+				};
+
+				main0-crit {
+					temperature = <0x1e848>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+					phandle = <0x18f>;
+				};
+
+				trip-active1 {
+					temperature = <0xbb80>;
+					hysteresis = <0xbb8>;
+					type = "active";
+					phandle = <0x59>;
+				};
+			};
+
+			cooling-maps {
+
+				map2 {
+					trip = <0x59>;
+					cooling-device = <0x58 0x02 0x02>;
+				};
+
+				map3 {
+					trip = <0x5a>;
+					cooling-device = <0x58 0x03 0x03>;
+				};
+
+				map1 {
+					trip = <0x57>;
+					cooling-device = <0x58 0x01 0x01>;
+				};
+			};
+		};
+
+		main2-thermal {
+			polling-delay = <0x1f4>;
+			polling-delay-passive = <0xfa>;
+			thermal-sensors = <0x56 0x02>;
+			phandle = <0x192>;
+
+			trips {
+
+				main2-crit {
+					temperature = <0x1e848>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+					phandle = <0x193>;
+				};
+			};
+		};
+
+		main1-thermal {
+			polling-delay = <0x1f4>;
+			polling-delay-passive = <0xfa>;
+			thermal-sensors = <0x56 0x01>;
+			phandle = <0x190>;
+
+			trips {
+
+				main1-crit {
+					temperature = <0x1e848>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+					phandle = <0x191>;
+				};
+			};
+		};
+	};
+
+	hat-18-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x8a>;
+		gpio-line-names = "GPIO24";
+		beagle-gpio-pi = "GPIO24";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x0a 0x00>;
+	};
+
+	cdns-usb@f920000 {
+		power-domains = <0x04 0x116 0x01>;
+		ti,vbus-divider;
+		pinctrl-names = "default";
+		#address-cells = <0x02>;
+		pinctrl-0 = <0x61>;
+		clock-names = "ref\0lpm";
+		assigned-clocks = <0x03 0x116 0x03>;
+		assigned-clock-parents = <0x03 0x116 0x04>;
+		clocks = <0x03 0x116 0x03 0x03 0x116 0x01>;
+		#size-cells = <0x02>;
+		compatible = "ti,j721e-usb";
+		ranges;
+		status = "okay";
+		reg = <0x00 0xf920000 0x00 0x100>;
+		phandle = <0x195>;
+
+		usb@31200000 {
+			pinctrl-names = "default";
+			#address-cells = <0x01>;
+			phy-names = "cdns3,usb3-phy";
+			pinctrl-0 = <0x63>;
+			reg-names = "otg\0xhci\0dev";
+			interrupts = <0x00 0xe2 0x04 0x00 0xe8 0x04 0x00 0xf5 0x04>;
+			#size-cells = <0x00>;
+			compatible = "cdns,usb3";
+			status = "okay";
+			interrupt-names = "host\0peripheral\0otg";
+			phys = <0x62>;
+			reg = <0x00 0x31200000 0x00 0x10000 0x00 0x31210000 0x00 0x10000 0x00 0x31220000 0x00 0x10000>;
+			phandle = <0x196>;
+			dr_mode = "host";
+			maximum-speed = "super-speed";
+
+			hub@2 {
+				vdd-supply = <0x12>;
+				reset-gpios = <0x3a 0x20 0x01>;
+				compatible = "usb451,8140";
+				peer-hub = <0x65>;
+				reg = <0x02>;
+				phandle = <0x64>;
+			};
+
+			hub@1 {
+				vdd-supply = <0x12>;
+				reset-gpios = <0x3a 0x20 0x01>;
+				compatible = "usb451,8142";
+				peer-hub = <0x64>;
+				reg = <0x01>;
+				phandle = <0x65>;
+			};
+		};
+	};
+
+	hat-19-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x8b>;
+		gpio-line-names = "GPIO10";
+		beagle-gpio-pi = "GPIO10";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x03 0x00>;
+	};
+
+	leds {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xbb>;
+		compatible = "gpio-leds";
+
+		led-1 {
+			linux,default-trigger = "heartbeat";
+			function = "heartbeat";
+			label = "ACT";
+			default-state = "on";
+			gpios = <0x3a 0x0c 0x00>;
+		};
+
+		led-0 {
+			linux,default-trigger = "default-off";
+			label = "PWR";
+			default-state = "off";
+			gpios = <0x3a 0x0b 0x01>;
+		};
+	};
+
+	hat-11-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x7b>;
+		gpio-line-names = "GPIO17";
+		beagle-gpio-pi = "GPIO17";
+		compatible = "gpio-single";
+		gpios = <0x36 0x08 0x00>;
+	};
+
+	hat-32-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa5>;
+		gpio-line-names = "GPIO12";
+		beagle-gpio-pi = "GPIO12";
+		compatible = "gpio-single";
+		gpios = <0x36 0x10 0x00>;
+	};
+
+	hat-24-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x98>;
+		gpio-line-names = "GPIO8";
+		beagle-gpio-pi = "GPIO8";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x00 0x00>;
+	};
+
+	hat-36-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xac>;
+		gpio-line-names = "GPIO16";
+		beagle-gpio-pi = "GPIO16";
+		compatible = "gpio-single";
+		gpios = <0x36 0x07 0x00>;
+	};
+
+	wiz@f000000 {
+		power-domains = <0x04 0x117 0x01>;
+		#reset-cells = <0x01>;
+		#address-cells = <0x01>;
+		clock-names = "fck\0core_ref_clk\0ext_ref_clk";
+		assigned-clocks = <0x03 0x117 0x01>;
+		assigned-clock-parents = <0x03 0x117 0x05>;
+		clocks = <0x03 0x117 0x00 0x03 0x117 0x01 0x66>;
+		#size-cells = <0x01>;
+		#clock-cells = <0x01>;
+		num-lanes = <0x01>;
+		compatible = "ti,am64-wiz-10g";
+		ranges = <0xf000000 0x00 0xf000000 0x10000>;
+		phandle = <0x67>;
+
+		serdes@f000000 {
+			#address-cells = <0x01>;
+			clock-names = "refclk\0phy_en_refclk";
+			reg-names = "torrent_phy";
+			assigned-clocks = <0x67 0x00 0x67 0x01 0x67 0x02>;
+			assigned-clock-parents = <0x03 0x117 0x01 0x03 0x117 0x01 0x03 0x117 0x01>;
+			resets = <0x67 0x00>;
+			clocks = <0x67 0x00 0x67 0x10>;
+			#size-cells = <0x00>;
+			#clock-cells = <0x01>;
+			compatible = "ti,j721e-serdes-10g";
+			status = "okay";
+			reg = <0xf000000 0x10000>;
+			phandle = <0x197>;
+			reset-names = "torrent_reset";
+
+			phy@0 {
+				resets = <0x67 0x01>;
+				#phy-cells = <0x00>;
+				cdns,phy-type = <0x04>;
+				reg = <0x00>;
+				phandle = <0x62>;
+				cdns,num-lanes = <0x01>;
+			};
+		};
+	};
+
+	regulator-vsys-io-1v2 {
+		regulator-max-microvolt = <0x124f80>;
+		regulator-boot-on;
+		regulator-always-on;
+		regulator-min-microvolt = <0x124f80>;
+		regulator-name = "vsys_io_1v2";
+		compatible = "regulator-fixed";
+		phandle = <0x19e>;
+	};
+
+	hat-07-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x6e>;
+		gpio-line-names = "GPIO4";
+		beagle-gpio-pi = "GPIO4";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x26 0x00>;
+	};
+
+	bus@f0000 {
+		#address-cells = <0x02>;
+		bootph-all;
+		#size-cells = <0x02>;
+		compatible = "simple-bus";
+		ranges = <0x00 0xf0000 0x00 0xf0000 0x00 0x30000 0x00 0x420000 0x00 0x420000 0x00 0x1000 0x00 0x600000 0x00 0x600000 0x00 0x1100 0x00 0x703000 0x00 0x703000 0x00 0x200 0x00 0x70c000 0x00 0x70c000 0x00 0x200 0x00 0xa40000 0x00 0xa40000 0x00 0x800 0x00 0x1000000 0x00 0x1000000 0x00 0x1b28400 0x00 0x8000000 0x00 0x8000000 0x00 0x200000 0x00 0xd000000 0x00 0xd000000 0x00 0x800000 0x00 0xe000000 0x00 0xe000000 0x00 0x1d20000 0x00 0xfd80000 0x00 0xfd80000 0x00 0x80000 0x00 0xfd20000 0x00 0xfd20000 0x00 0x100 0x00 0xfd20200 0x00 0xfd20200 0x00 0x200 0x00 0x20000000 0x00 0x20000000 0x00 0xa008000 0x00 0x30040000 0x00 0x30040000 0x00 0x80000 0x00 0x301c0000 0x00 0x301c0000 0x00 0x1000 0x00 0x30101000 0x00 0x30101000 0x00 0x80100 0x00 0x30200000 0x00 0x30200000 0x00 0x10000 0x00 0x30210000 0x00 0x30210000 0x00 0x10000 0x00 0x30220000 0x00 0x30220000 0x00 0x10000 0x00 0x30270000 0x00 0x30270000 0x00 0x10000 0x00 0x30500000 0x00 0x30500000 0x00 0x100000 0x00 0x31000000 0x00 0x31000000 0x00 0x50000 0x00 0x31200000 0x00 0x31200000 0x00 0x40000 0x00 0x40900000 0x00 0x40900000 0x00 0x30000 0x00 0x43600000 0x00 0x43600000 0x00 0x10000 0x00 0x44043000 0x00 0x44043000 0x00 0xfe0 0x00 0x44860000 0x00 0x44860000 0x00 0x40000 0x00 0x48000000 0x00 0x48000000 0x00 0x6408000 0x00 0x60000000 0x00 0x60000000 0x00 0x8000000 0x00 0x68000000 0x00 0x68000000 0x00 0x8000000 0x00 0x70000000 0x00 0x70000000 0x00 0x40000 0x00 0x78400000 0x00 0x78400000 0x00 0x8000 0x00 0x78500000 0x00 0x78500000 0x00 0x8000 0x00 0x7e000000 0x00 0x7e000000 0x00 0x200000 0x00 0x7e200000 0x00 0x7e200000 0x00 0x200000 0x01 0x00 0x01 0x00 0x00 0x310000 0x05 0x00 0x05 0x00 0x01 0x00 0x06 0x00 0x06 0x00 0x01 0x00 0x00 0x4000000 0x00 0x4000000 0x00 0x1ff1400 0x00 0x79000000 0x00 0x79000000 0x00 0x8000 0x00 0x79020000 0x00 0x79020000 0x00 0x8000 0x00 0x79100000 0x00 0x79100000 0x00 0x40000 0x00 0x79140000 0x00 0x79140000 0x00 0x40000 0x00 0xb00000 0x00 0xb00000 0x00 0x2400 0x00 0x2b000000 0x00 0x2b000000 0x00 0x300400 0x00 0x43000000 0x00 0x43000000 0x00 0x20000 0x00 0x78000000 0x00 0x78000000 0x00 0x8000 0x00 0x78100000 0x00 0x78100000 0x00 0x8000>;
+		phandle = <0xc7>;
+
+		phy@301c0000 {
+			power-domains = <0x04 0xee 0x01>;
+			clock-names = "psm\0pll_ref";
+			assigned-clocks = <0x03 0xee 0x01>;
+			assigned-clock-parents = <0x03 0xee 0x02>;
+			assigned-clock-rates = <0x17d7840>;
+			clocks = <0x03 0xee 0x10 0x03 0xee 0x01>;
+			#phy-cells = <0x00>;
+			compatible = "ti,j721e-dphy";
+			status = "okay";
+			reg = <0x00 0x301c0000 0x00 0x1000>;
+			phandle = <0x47>;
+		};
+
+		timer@2410000 {
+			power-domains = <0x04 0x25 0x01>;
+			clock-names = "fck";
+			assigned-clocks = <0x03 0x25 0x02>;
+			assigned-clock-parents = <0x03 0x25 0x03>;
+			interrupts = <0x00 0x79 0x04>;
+			clocks = <0x03 0x25 0x02>;
+			compatible = "ti,am654-timer";
+			ti,timer-pwm;
+			reg = <0x00 0x2410000 0x00 0x400>;
+			phandle = <0x132>;
+		};
+
+		mailbox@29000000 {
+			interrupts = <0x00 0x4c 0x04>;
+			ti,mbox-num-users = <0x04>;
+			#mbox-cells = <0x01>;
+			ti,mbox-num-fifos = <0x10>;
+			compatible = "ti,am64-mailbox";
+			status = "okay";
+			reg = <0x00 0x29000000 0x00 0x200>;
+			phandle = <0x14>;
+
+			mbox-r5-0 {
+				ti,mbox-rx = <0x00 0x00 0x00>;
+				phandle = <0x15>;
+				ti,mbox-tx = <0x01 0x00 0x00>;
+			};
+		};
+
+		phy@30110000 {
+			power-domains = <0x04 0xb9 0x01>;
+			#phy-cells = <0x00>;
+			compatible = "cdns,dphy-rx";
+			status = "disabled";
+			reg = <0x00 0x30110000 0x00 0x1100>;
+			phandle = <0x44>;
+		};
+
+		watchdog@e010000 {
+			power-domains = <0x04 0x7e 0x01>;
+			assigned-clocks = <0x03 0x7e 0x00>;
+			assigned-clock-parents = <0x03 0x7e 0x02>;
+			clocks = <0x03 0x7e 0x00>;
+			compatible = "ti,j7-rti-wdt";
+			reg = <0x00 0xe010000 0x00 0x100>;
+			phandle = <0x15e>;
+		};
+
+		bus@4000000 {
+			#address-cells = <0x02>;
+			bootph-all;
+			#size-cells = <0x02>;
+			compatible = "simple-bus";
+			ranges = <0x00 0x4000000 0x00 0x4000000 0x00 0x1ff1400 0x00 0x79000000 0x00 0x79000000 0x00 0x8000 0x00 0x79020000 0x00 0x79020000 0x00 0x8000 0x00 0x79100000 0x00 0x79100000 0x00 0x40000 0x00 0x79140000 0x00 0x79140000 0x00 0x40000>;
+			phandle = <0xc8>;
+
+			spi@4b00000 {
+				power-domains = <0x04 0x93 0x01>;
+				#address-cells = <0x01>;
+				interrupts = <0x00 0xb0 0x04>;
+				clocks = <0x03 0x93 0x00>;
+				#size-cells = <0x00>;
+				compatible = "ti,am654-mcspi\0ti,omap4-mcspi";
+				status = "disabled";
+				reg = <0x00 0x4b00000 0x00 0x400>;
+				phandle = <0xe4>;
+			};
+
+			watchdog@4880000 {
+				power-domains = <0x04 0x83 0x01>;
+				assigned-clocks = <0x03 0x83 0x00>;
+				assigned-clock-parents = <0x03 0x83 0x02>;
+				clocks = <0x03 0x83 0x00>;
+				compatible = "ti,j7-rti-wdt";
+				status = "reserved";
+				reg = <0x00 0x4880000 0x00 0x100>;
+				phandle = <0xe6>;
+			};
+
+			timer@4820000 {
+				power-domains = <0x04 0x31 0x01>;
+				clock-names = "fck";
+				clocks = <0x03 0x31 0x02>;
+				compatible = "ti,am654-timer";
+				status = "reserved";
+				ti,timer-pwm;
+				reg = <0x00 0x4820000 0x00 0x400>;
+				phandle = <0xe1>;
+			};
+
+			spi@4b10000 {
+				power-domains = <0x04 0x94 0x01>;
+				#address-cells = <0x01>;
+				interrupts = <0x00 0xb1 0x04>;
+				clocks = <0x03 0x94 0x00>;
+				#size-cells = <0x00>;
+				compatible = "ti,am654-mcspi\0ti,omap4-mcspi";
+				status = "disabled";
+				reg = <0x00 0x4b10000 0x00 0x400>;
+				phandle = <0xe5>;
+			};
+
+			can@4e08000 {
+				power-domains = <0x04 0xbc 0x01>;
+				clock-names = "hclk\0cclk";
+				reg-names = "m_can\0message_ram";
+				wakeup-source;
+				interrupts = <0x00 0x1a 0x04 0x00 0x1b 0x04>;
+				clocks = <0x03 0xbc 0x06 0x03 0xbc 0x01>;
+				compatible = "bosch,m_can";
+				status = "disabled";
+				interrupt-names = "int0\0int1";
+				reg = <0x00 0x4e08000 0x00 0x200 0x00 0x4e00000 0x00 0x8000>;
+				phandle = <0x1e>;
+				bosch,mram-cfg = <0x00 0x80 0x40 0x40 0x40 0x40 0x20 0x20>;
+			};
+
+			timer@4830000 {
+				power-domains = <0x04 0x32 0x01>;
+				clock-names = "fck";
+				clocks = <0x03 0x32 0x02>;
+				compatible = "ti,am654-timer";
+				status = "reserved";
+				ti,timer-pwm;
+				reg = <0x00 0x4830000 0x00 0x400>;
+				phandle = <0xe2>;
+			};
+
+			r5fss@79000000 {
+				power-domains = <0x04 0x07 0x01>;
+				#address-cells = <0x01>;
+				#size-cells = <0x01>;
+				compatible = "ti,am62-r5fss";
+				ranges = <0x79000000 0x00 0x79000000 0x8000 0x79020000 0x00 0x79020000 0x8000>;
+				status = "okay";
+				phandle = <0xe7>;
+
+				r5f@79000000 {
+					ti,btcm-enable = <0x01>;
+					ti,sci = <0x06>;
+					reg-names = "atcm\0btcm";
+					wakeup-source;
+					firmware-name = "j722s-mcu-r5f0_0-fw";
+					resets = <0x09 0x09 0x01>;
+					memory-region = <0x0d 0x0e>;
+					sram = <0x0a>;
+					compatible = "ti,am62-r5f";
+					reg = <0x79000000 0x8000 0x79020000 0x8000>;
+					ti,sci-dev-id = <0x09>;
+					phandle = <0xe8>;
+					mboxes = <0x0b 0x0c>;
+					ti,atcm-enable = <0x00>;
+					ti,sci-proc-ids = <0x03 0xff>;
+					ti,loczrama = <0x00>;
+				};
+			};
+
+			serial@4a00000 {
+				power-domains = <0x04 0x95 0x01>;
+				clock-names = "fclk";
+				interrupts = <0x00 0xb9 0x04>;
+				clocks = <0x03 0x95 0x00>;
+				compatible = "ti,am64-uart\0ti,am654-uart";
+				status = "disabled";
+				reg = <0x00 0x4a00000 0x00 0x100>;
+				phandle = <0x20>;
+			};
+
+			can@4e18000 {
+				power-domains = <0x04 0xbd 0x01>;
+				clock-names = "hclk\0cclk";
+				reg-names = "m_can\0message_ram";
+				wakeup-source;
+				interrupts = <0x00 0x1c 0x04 0x00 0x1d 0x04>;
+				clocks = <0x03 0xbd 0x06 0x03 0xbd 0x01>;
+				compatible = "bosch,m_can";
+				status = "disabled";
+				interrupt-names = "int0\0int1";
+				reg = <0x00 0x4e18000 0x00 0x200 0x00 0x4e10000 0x00 0x8000>;
+				phandle = <0x1f>;
+				bosch,mram-cfg = <0x00 0x80 0x40 0x40 0x40 0x40 0x20 0x20>;
+			};
+
+			gpio@4201000 {
+				power-domains = <0x04 0x4f 0x01>;
+				pinctrl-names = "default";
+				ti,davinci-gpio-unbanked = <0x00>;
+				clock-names = "gpio";
+				gpio-controller;
+				gpio-line-names = "GPIO8\0\0GPIO11\0GPIO10\0GPIO9\0\0\0GPIO23\0\0GPIO7\0GPIO24\0\0\0HDMI_RSTn\0HDMI_INTn\0\0\0GPIO3\0GPIO2\0";
+				interrupts = <0x1e 0x1f>;
+				clocks = <0x03 0x4f 0x00>;
+				interrupt-parent = <0x07>;
+				ti,ngpio = <0x18>;
+				compatible = "ti,am64-gpio\0ti,keystone-gpio";
+				#interrupt-cells = <0x02>;
+				status = "okay";
+				reg = <0x00 0x4201000 0x00 0x100>;
+				phandle = <0x2b>;
+				#gpio-cells = <0x02>;
+				gpio-ranges = <0x08 0x00 0x00 0x15 0x08 0x15 0x17 0x01 0x08 0x16 0x20 0x02>;
+				interrupt-controller;
+			};
+
+			interrupt-controller@4210000 {
+				ti,interrupt-ranges = <0x00 0x68 0x04>;
+				ti,intr-trigger-type = <0x01>;
+				ti,sci = <0x06>;
+				interrupt-parent = <0x01>;
+				compatible = "ti,sci-intr";
+				#interrupt-cells = <0x01>;
+				reg = <0x00 0x4210000 0x00 0x200>;
+				ti,sci-dev-id = <0x05>;
+				phandle = <0x07>;
+				interrupt-controller;
+			};
+
+			timer@4800000 {
+				power-domains = <0x04 0x23 0x01>;
+				clock-names = "fck";
+				clocks = <0x03 0x23 0x02>;
+				compatible = "ti,am654-timer";
+				status = "reserved";
+				ti,timer-pwm;
+				reg = <0x00 0x4800000 0x00 0x400>;
+				phandle = <0xdf>;
+			};
+
+			i2c@4900000 {
+				power-domains = <0x04 0x6a 0x01>;
+				symlink = "hat/mcu_i2c0";
+				pinctrl-names = "default";
+				#address-cells = <0x01>;
+				pinctrl-0 = <0x05>;
+				clock-names = "fck";
+				bootph-all;
+				interrupts = <0x00 0x6b 0x04>;
+				clocks = <0x03 0x6a 0x02>;
+				#size-cells = <0x00>;
+				clock-frequency = <0x186a0>;
+				compatible = "ti,am64-i2c\0ti,omap4-i2c";
+				status = "okay";
+				reg = <0x00 0x4900000 0x00 0x100>;
+				phandle = <0xe3>;
+			};
+
+			esm@4100000 {
+				compatible = "ti,j721e-esm";
+				status = "reserved";
+				reg = <0x00 0x4100000 0x00 0x1000>;
+				bootph-pre-ram;
+				phandle = <0xde>;
+				ti,esm-pins = <0x00 0x01 0x02 0x55>;
+			};
+
+			timer@4810000 {
+				power-domains = <0x04 0x30 0x01>;
+				clock-names = "fck";
+				clocks = <0x03 0x30 0x02>;
+				compatible = "ti,am654-timer";
+				status = "reserved";
+				ti,timer-pwm;
+				reg = <0x00 0x4810000 0x00 0x400>;
+				phandle = <0xe0>;
+			};
+
+			pinctrl@4084000 {
+				#pinctrl-cells = <0x01>;
+				bootph-all;
+				pinctrl-single,register-width = <0x20>;
+				compatible = "pinctrl-single";
+				reg = <0x00 0x4084000 0x00 0x88>;
+				phandle = <0x08>;
+				pinctrl-single,gpio-range = <0x02 0x00 0x15 0x50007 0x02 0x17 0x01 0x50007 0x02 0x20 0x02 0x50007>;
+				pinctrl-single,function-mask = <0xffffffff>;
+
+				hat-03-i2c-pins {
+					pinctrl-single,pins = <0x48 0x60000>;
+					phandle = <0xc9>;
+				};
+
+				hat-16-gpio-pins {
+					pinctrl-single,pins = <0x1c 0x50007>;
+					phandle = <0x85>;
+				};
+
+				hat-16-gpio-pd-pins {
+					pinctrl-single,pins = <0x1c 0x40007>;
+					phandle = <0x87>;
+				};
+
+				hat-26-wkup-uart0-rxd-pins {
+					pinctrl-single,pins = <0x24 0x50000>;
+					phandle = <0xd2>;
+				};
+
+				hat-23-gpio-pu-pins {
+					pinctrl-single,pins = <0x08 0x60007>;
+					phandle = <0x95>;
+				};
+
+				hat-28-gpio-pd-pins {
+					pinctrl-single,pins = <0x4c 0x40007>;
+					phandle = <0xda>;
+				};
+
+				wkup-uart0-default-pins {
+					pinctrl-single,pins = <0x2c 0x50000 0x30 0x10000 0x24 0x50000 0x28 0x10000>;
+					bootph-all;
+					phandle = <0x0f>;
+				};
+
+				pcie-default-pins {
+					pinctrl-single,pins = <0x18 0x10007 0x14 0x50007 0x20 0x10007>;
+					phandle = <0x6c>;
+				};
+
+				hat-18-gpio-pu-pins {
+					pinctrl-single,pins = <0x28 0x60007>;
+					phandle = <0x89>;
+				};
+
+				hat-03-gpio-pu-pins {
+					pinctrl-single,pins = <0x48 0x60007>;
+					phandle = <0xcb>;
+				};
+
+				hat-05-gpio-pins {
+					pinctrl-single,pins = <0x44 0x50007>;
+					phandle = <0xce>;
+				};
+
+				hat-19-gpio-pins {
+					pinctrl-single,pins = <0x0c 0x50007>;
+					phandle = <0x8b>;
+				};
+
+				hat-23-gpio-pins {
+					pinctrl-single,pins = <0x08 0x50007>;
+					phandle = <0x94>;
+				};
+
+				hat-28-gpio-pins {
+					pinctrl-single,pins = <0x4c 0x50007>;
+					phandle = <0xd8>;
+				};
+
+				gpio-range {
+					#pinctrl-single,gpio-range-cells = <0x03>;
+					phandle = <0x02>;
+				};
+
+				hat-05-gpio-pd-pins {
+					pinctrl-single,pins = <0x44 0x40007>;
+					phandle = <0xd0>;
+				};
+
+				hat-27-gpio-pu-pins {
+					pinctrl-single,pins = <0x50 0x60007>;
+					phandle = <0xd5>;
+				};
+
+				mcu-i2c0-default-pins {
+					pinctrl-single,pins = <0x44 0x60000 0x48 0x60000>;
+					bootph-all;
+					phandle = <0x05>;
+				};
+
+				hat-24-gpio-pu-pins {
+					pinctrl-single,pins = <0x00 0x60007>;
+					phandle = <0x98>;
+				};
+
+				gbe-pmx-obsclk-default-pins {
+					pinctrl-single,pins = <0x04 0x10001>;
+					phandle = <0x3d>;
+				};
+
+				hat-03-gpio-pins {
+					pinctrl-single,pins = <0x48 0x50007>;
+					phandle = <0xca>;
+				};
+
+				hat-21-gpio-pu-pins {
+					pinctrl-single,pins = <0x10 0x60007>;
+					phandle = <0x8f>;
+				};
+
+				hat-21-gpio-pins {
+					pinctrl-single,pins = <0x10 0x50007>;
+					phandle = <0x8e>;
+				};
+
+				hat-26-gpio-pins {
+					pinctrl-single,pins = <0x24 0x50007>;
+					phandle = <0x9a>;
+				};
+
+				hat-05-i2c-pins {
+					pinctrl-single,pins = <0x44 0x60000>;
+					phandle = <0xcd>;
+				};
+
+				hat-26-gpio-pd-pins {
+					pinctrl-single,pins = <0x24 0x40007>;
+					phandle = <0x9c>;
+				};
+
+				hat-19-gpio-pu-pins {
+					pinctrl-single,pins = <0x0c 0x60007>;
+					phandle = <0x8c>;
+				};
+
+				mcu-touchscreen-default-pins {
+					pinctrl-single,pins = <0x30 0x10007>;
+					phandle = <0xdd>;
+				};
+
+				hat-23-gpio-pd-pins {
+					pinctrl-single,pins = <0x08 0x40007>;
+					phandle = <0x96>;
+				};
+
+				hat-16-gpio-pu-pins {
+					pinctrl-single,pins = <0x1c 0x60007>;
+					phandle = <0x86>;
+				};
+
+				mcu-backlight-default-pins {
+					pinctrl-single,pins = <0x2c 0x10007>;
+					phandle = <0xdc>;
+				};
+
+				mcu-clk-out-default-pins {
+					pinctrl-single,pins = <0x84 0x10000>;
+					phandle = <0x38>;
+				};
+
+				hat-28-gpio-pu-pins {
+					pinctrl-single,pins = <0x4c 0x60007>;
+					phandle = <0xd9>;
+				};
+
+				hat-18-wkup-uart0-txd-pins {
+					pinctrl-single,pins = <0x28 0x10000>;
+					phandle = <0xd1>;
+				};
+
+				hat-24-gpio-pins {
+					pinctrl-single,pins = <0x00 0x50007>;
+					phandle = <0x97>;
+				};
+
+				hat-18-gpio-pd-pins {
+					pinctrl-single,pins = <0x28 0x40007>;
+					phandle = <0x8a>;
+				};
+
+				hat-03-gpio-pd-pins {
+					pinctrl-single,pins = <0x48 0x40007>;
+					phandle = <0xcc>;
+				};
+
+				hat-27-i2c-pins {
+					pinctrl-single,pins = <0x50 0x60000>;
+					phandle = <0xd3>;
+				};
+
+				hat-27-gpio-pd-pins {
+					pinctrl-single,pins = <0x50 0x40007>;
+					phandle = <0xd6>;
+				};
+
+				csi0-gpio-default-pins {
+					pinctrl-single,pins = <0x3c 0x10007>;
+					phandle = <0xdb>;
+				};
+
+				hat-05-gpio-pu-pins {
+					pinctrl-single,pins = <0x44 0x60007>;
+					phandle = <0xcf>;
+				};
+
+				hdmi-gpio-default-pins {
+					pinctrl-single,pins = <0x38 0x63007 0x34 0x20007>;
+					phandle = <0x28>;
+				};
+
+				spi-gpio-pins {
+					pinctrl-single,pins = <0x00 0x10007 0x24 0x10007 0x08 0x10007 0x10 0x50007 0x0c 0x10007>;
+					phandle = <0xc3>;
+				};
+
+				hat-18-gpio-pins {
+					pinctrl-single,pins = <0x28 0x50007>;
+					phandle = <0x88>;
+				};
+
+				hat-27-gpio-pins {
+					pinctrl-single,pins = <0x50 0x50007>;
+					phandle = <0xd4>;
+				};
+
+				hat-24-gpio-pd-pins {
+					pinctrl-single,pins = <0x00 0x40007>;
+					phandle = <0x99>;
+				};
+
+				wkup-i2c0-default-pins {
+					pinctrl-single,pins = <0x4c 0x60000 0x50 0x60000>;
+					bootph-all;
+					phandle = <0x10>;
+				};
+
+				hat-21-gpio-pd-pins {
+					pinctrl-single,pins = <0x10 0x40007>;
+					phandle = <0x90>;
+				};
+
+				hat-28-i2c-pins {
+					pinctrl-single,pins = <0x4c 0x60000>;
+					phandle = <0xd7>;
+				};
+
+				hat-19-gpio-pd-pins {
+					pinctrl-single,pins = <0x0c 0x40007>;
+					phandle = <0x8d>;
+				};
+
+				hat-26-gpio-pu-pins {
+					pinctrl-single,pins = <0x24 0x60007>;
+					phandle = <0x9b>;
+				};
+			};
+
+			sram@79100000 {
+				#address-cells = <0x01>;
+				#size-cells = <0x01>;
+				compatible = "mmio-sram";
+				ranges = <0x00 0x00 0x79100000 0x80000>;
+				reg = <0x00 0x79100000 0x00 0x80000>;
+				phandle = <0x0a>;
+
+				mcu_sram1@0 {
+					reg = <0x00 0x80000>;
+				};
+			};
+		};
+
+		timer@2450000 {
+			power-domains = <0x04 0x29 0x01>;
+			clock-names = "fck";
+			assigned-clocks = <0x03 0x29 0x02>;
+			assigned-clock-parents = <0x03 0x29 0x03>;
+			interrupts = <0x00 0x7d 0x04>;
+			clocks = <0x03 0x29 0x02>;
+			compatible = "ti,am654-timer";
+			ti,timer-pwm;
+			reg = <0x00 0x2450000 0x00 0x400>;
+			phandle = <0x136>;
+		};
+
+		spi@20120000 {
+			power-domains = <0x04 0x8f 0x01>;
+			#address-cells = <0x01>;
+			interrupts = <0x00 0xae 0x04>;
+			clocks = <0x03 0x8f 0x00>;
+			#size-cells = <0x00>;
+			compatible = "ti,am654-mcspi\0ti,omap4-mcspi";
+			status = "disabled";
+			reg = <0x00 0x20120000 0x00 0x400>;
+			phandle = <0x147>;
+		};
+
+		phy@30150000 {
+			power-domains = <0x04 0xfc 0x01>;
+			#phy-cells = <0x00>;
+			compatible = "cdns,dphy-rx";
+			status = "disabled";
+			reg = <0x00 0x30150000 0x00 0x1100>;
+			phandle = <0x49>;
+		};
+
+		dss@30200000 {
+			power-domains = <0x04 0xba 0x01 0x04 0xf3 0x01 0x04 0xf4 0x01>;
+			clock-names = "fck\0vp1\0vp2";
+			reg-names = "common\0vidl1\0vid\0ovr1\0ovr2\0vp1\0vp2\0common1";
+			interrupts = <0x00 0x54 0x04>;
+			clocks = <0x03 0xba 0x06 0x03 0xba 0x00 0x03 0xba 0x02>;
+			ti,am65x-oldi-io-ctrl = <0x43>;
+			compatible = "ti,am62p51-dss";
+			status = "disabled";
+			reg = <0x00 0x30200000 0x00 0x1000 0x00 0x30202000 0x00 0x1000 0x00 0x30206000 0x00 0x1000 0x00 0x30207000 0x00 0x1000 0x00 0x30208000 0x00 0x1000 0x00 0x3020a000 0x00 0x1000 0x00 0x3020b000 0x00 0x1000 0x00 0x30201000 0x00 0x1000>;
+			phandle = <0x166>;
+
+			ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				phandle = <0x167>;
+			};
+		};
+
+		pwm@23110000 {
+			power-domains = <0x04 0x34 0x01>;
+			clock-names = "fck";
+			clocks = <0x03 0x34 0x00>;
+			#pwm-cells = <0x03>;
+			compatible = "ti,am3352-ecap";
+			status = "okay";
+			reg = <0x00 0x23110000 0x00 0x100>;
+			phandle = <0x156>;
+		};
+
+		mmc@fa10000 {
+			power-domains = <0x04 0x39 0x01>;
+			ti,itap-del-sel-mmc-hs = <0x0a>;
+			ti,otap-del-sel-hs400 = <0x05>;
+			ti,otap-del-sel-legacy = <0x01>;
+			ti,otap-del-sel-mmc-hs = <0x01>;
+			clock-names = "clk_ahb\0clk_xin";
+			assigned-clocks = <0x03 0x39 0x02>;
+			assigned-clock-parents = <0x03 0x39 0x04>;
+			mmc-hs200-1_8v;
+			bus-width = <0x08>;
+			ti,trm-icp = <0x08>;
+			mmc-hs400-1_8v;
+			interrupts = <0x00 0x85 0x04>;
+			clocks = <0x03 0x39 0x01 0x03 0x39 0x02>;
+			ti,clkbuf-sel = <0x07>;
+			ti,otap-del-sel-ddr52 = <0x06>;
+			ti,itap-del-sel-ddr52 = <0x03>;
+			mmc-ddr-1_8v;
+			compatible = "ti,am64-sdhci-8bit";
+			ti,otap-del-sel-hs200 = <0x08>;
+			status = "disabled";
+			reg = <0x00 0xfa10000 0x00 0x1000 0x00 0xfa18000 0x00 0x400>;
+			phandle = <0x148>;
+			ti,strobe-sel = <0x55>;
+			ti,itap-del-sel-legacy = <0x10>;
+		};
+
+		i2c@20010000 {
+			power-domains = <0x04 0x67 0x01>;
+			symlink = "hat/main_i2c1";
+			pinctrl-names = "default";
+			#address-cells = <0x01>;
+			pinctrl-0 = <0x27>;
+			clock-names = "fck";
+			bootph-all;
+			interrupts = <0x00 0xa2 0x04>;
+			clocks = <0x03 0x67 0x02>;
+			#size-cells = <0x00>;
+			clock-frequency = <0x186a0>;
+			compatible = "ti,am64-i2c\0ti,omap4-i2c";
+			status = "okay";
+			reg = <0x00 0x20010000 0x00 0x100>;
+			phandle = <0x141>;
+
+			bridge-hdmi@4c {
+				pinctrl-names = "default";
+				pinctrl-0 = <0x28>;
+				interrupts = <0x0e 0x02>;
+				interrupt-parent = <0x2b>;
+				vrf12-supply = <0x2a>;
+				#sound-dai-cells = <0x00>;
+				reset-gpios = <0x2b 0x0d 0x01>;
+				compatible = "ite,it66122";
+				vcn33-supply = <0x12>;
+				reg = <0x4c>;
+				phandle = <0xbf>;
+				vcn18-supply = <0x29>;
+
+				ports {
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+
+					port@0 {
+						reg = <0x00>;
+
+						endpoint {
+							bus-width = <0x18>;
+							remote-endpoint = <0x2c>;
+							phandle = <0x46>;
+						};
+					};
+
+					port@1 {
+						reg = <0x01>;
+
+						endpoint {
+							remote-endpoint = <0x2d>;
+							phandle = <0xbc>;
+						};
+					};
+				};
+			};
+		};
+
+		audio-controller@2b20000 {
+			power-domains = <0x04 0xc0 0x01>;
+			clock-names = "fck";
+			reg-names = "mpu\0dat";
+			assigned-clocks = <0x03 0xc0 0x00>;
+			assigned-clock-parents = <0x03 0xc0 0x02>;
+			interrupts = <0x00 0xf0 0x04 0x00 0xef 0x04>;
+			clocks = <0x03 0xc0 0x00>;
+			dma-names = "tx\0rx";
+			compatible = "ti,am33xx-mcasp-audio";
+			status = "disabled";
+			interrupt-names = "tx\0rx";
+			reg = <0x00 0x2b20000 0x00 0x2000 0x00 0x2b28000 0x00 0x400>;
+			phandle = <0x165>;
+			dmas = <0x18 0x00 0xc502 0x00 0x18 0x00 0x4502 0x00>;
+		};
+
+		ethernet@8000000 {
+			power-domains = <0x04 0x0d 0x01>;
+			pinctrl-names = "default";
+			#address-cells = <0x02>;
+			pinctrl-0 = <0x3c 0x3d>;
+			clock-names = "fck";
+			reg-names = "cpsw_nuss";
+			assigned-clocks = <0x03 0xe3 0x00>;
+			assigned-clock-parents = <0x03 0xe3 0x06>;
+			clocks = <0x03 0x0d 0x00>;
+			#size-cells = <0x02>;
+			dma-names = "tx0\0tx1\0tx2\0tx3\0tx4\0tx5\0tx6\0tx7\0rx";
+			compatible = "ti,am642-cpsw-nuss";
+			ranges = <0x00 0x00 0x00 0x8000000 0x00 0x200000>;
+			status = "okay";
+			reg = <0x00 0x8000000 0x00 0x200000>;
+			phandle = <0x150>;
+			dmas = <0x19 0xc600 0x0f 0x19 0xc601 0x0f 0x19 0xc602 0x0f 0x19 0xc603 0x0f 0x19 0xc604 0x0f 0x19 0xc605 0x0f 0x19 0xc606 0x0f 0x19 0xc607 0x0f 0x19 0x4600 0x0f>;
+
+			cpts@3d000 {
+				ti,cpts-ext-ts-inputs = <0x04>;
+				clock-names = "cpts";
+				clocks = <0x03 0x0d 0x03>;
+				interrupts-extended = <0x01 0x00 0x66 0x04>;
+				compatible = "ti,j721e-cpts";
+				interrupt-names = "cpts";
+				reg = <0x00 0x3d000 0x00 0x400>;
+				ti,cpts-periodic-outputs = <0x02>;
+			};
+
+			mdio@f00 {
+				pinctrl-names = "default";
+				#address-cells = <0x01>;
+				pinctrl-0 = <0x40>;
+				clock-names = "fck";
+				clocks = <0x03 0x0d 0x00>;
+				bus_freq = <0xf4240>;
+				#size-cells = <0x00>;
+				compatible = "ti,cpsw-mdio\0ti,davinci_mdio";
+				status = "okay";
+				reg = <0x00 0xf00 0x00 0x100>;
+				phandle = <0x153>;
+
+				ethernet-phy@0 {
+					ti,min-output-impedance;
+					ti,fifo-depth = <0x01>;
+					ti,rx-internal-delay = <0x07>;
+					reg = <0x00>;
+					phandle = <0x3f>;
+				};
+			};
+
+			ethernet-ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+
+				port@1 {
+					phy-mode = "rgmii-rxid";
+					mac-address = [00 00 00 00 00 00];
+					label = "port1";
+					ti,syscon-efuse = <0x3b 0x200>;
+					phys = <0x3e 0x01>;
+					ti,mac-only;
+					reg = <0x01>;
+					phandle = <0x151>;
+					phy-handle = <0x3f>;
+				};
+
+				port@2 {
+					mac-address = [00 00 00 00 00 00];
+					label = "port2";
+					status = "disabled";
+					phys = <0x3e 0x02>;
+					ti,mac-only;
+					reg = <0x02>;
+					phandle = <0x152>;
+				};
+			};
+		};
+
+		serial@2810000 {
+			power-domains = <0x04 0x98 0x01>;
+			symlink = "ttyAMA0";
+			pinctrl-names = "default";
+			pinctrl-0 = <0x129>;
+			clock-names = "fclk";
+			bootph-all;
+			interrupts = <0x00 0xb3 0x04>;
+			clocks = <0x03 0x98 0x00>;
+			compatible = "ti,am64-uart\0ti,am654-uart";
+			status = "okay";
+			reg = <0x00 0x2810000 0x00 0x100>;
+			phandle = <0x13a>;
+		};
+
+		dsp@7e200000 {
+			ti,sci = <0x06>;
+			reg-names = "l2sram";
+			firmware-name = "j722s-c71_1-fw";
+			resets = <0x09 0x10c 0x01>;
+			memory-region = <0x54 0x55>;
+			compatible = "ti,am62a-c7xv-dsp";
+			status = "okay";
+			reg = <0x00 0x7e200000 0x00 0x200000>;
+			ti,sci-dev-id = <0x10c>;
+			phandle = <0x18b>;
+			mboxes = <0x4b 0x53>;
+			ti,sci-proc-ids = <0x31 0xff>;
+		};
+
+		serial@2850000 {
+			power-domains = <0x04 0x9c 0x01>;
+			clock-names = "fclk";
+			interrupts = <0x00 0xb7 0x04>;
+			clocks = <0x03 0x9c 0x00>;
+			compatible = "ti,am64-uart\0ti,am654-uart";
+			status = "disabled";
+			reg = <0x00 0x2850000 0x00 0x100>;
+			phandle = <0x13e>;
+		};
+
+		gpio@601000 {
+			power-domains = <0x04 0x4e 0x01>;
+			pinctrl-names = "default";
+			ti,davinci-gpio-unbanked = <0x00>;
+			clock-names = "gpio";
+			gpio-controller;
+			gpio-line-names = "\0\0\0\0\0\0\0GPIO16\0GPIO17\0GPIO21\0GPIO20\0GPIO18\0GPIO19\0GPIO15\0GPIO14\0GPIO5\0GPIO12\0GPIO6\0GPIO13\0";
+			interrupts = <0xb4 0xb5 0xb6 0xb7 0xb8 0xb9>;
+			clocks = <0x03 0x4e 0x00>;
+			interrupt-parent = <0x31>;
+			ti,ngpio = <0x49>;
+			compatible = "ti,am64-gpio\0ti,keystone-gpio";
+			#interrupt-cells = <0x02>;
+			status = "okay";
+			reg = <0x00 0x601000 0x00 0x100>;
+			phandle = <0x36>;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x32 0x07 0x65 0x19 0x32 0x2a 0x89 0x05 0x32 0x2f 0x8f 0x03 0x32 0x32 0x95 0x02>;
+			interrupt-controller;
+		};
+
+		counter@23210000 {
+			power-domains = <0x04 0x3c 0x01>;
+			clock-names = "fck";
+			interrupts = <0x00 0x75 0x01>;
+			clocks = <0x03 0x3c 0x00>;
+			compatible = "ti,am3352-eqep";
+			status = "disabled";
+			reg = <0x00 0x23210000 0x00 0x100>;
+			phandle = <0x159>;
+		};
+
+		esm@420000 {
+			compatible = "ti,j721e-esm";
+			reg = <0x00 0x420000 0x00 0x1000>;
+			bootph-pre-ram;
+			phandle = <0x130>;
+			ti,esm-pins = <0xa0 0xa1 0xa2 0xa3 0xb1 0xb2>;
+		};
+
+		pwm@23010000 {
+			power-domains = <0x04 0x57 0x01>;
+			clock-names = "tbclk\0fck";
+			clocks = <0x41 0x01 0x03 0x57 0x00>;
+			#pwm-cells = <0x03>;
+			compatible = "ti,am64-epwm\0ti,am3352-ehrpwm";
+			status = "okay";
+			reg = <0x00 0x23010000 0x00 0x100>;
+			phandle = <0x163>;
+		};
+
+		timer@2420000 {
+			power-domains = <0x04 0x26 0x01>;
+			clock-names = "fck";
+			assigned-clocks = <0x03 0x26 0x02>;
+			assigned-clock-parents = <0x03 0x26 0x03>;
+			interrupts = <0x00 0x7a 0x04>;
+			clocks = <0x03 0x26 0x02>;
+			compatible = "ti,am654-timer";
+			ti,timer-pwm;
+			reg = <0x00 0x2420000 0x00 0x400>;
+			phandle = <0x133>;
+		};
+
+		ticsi2rx@30102000 {
+			power-domains = <0x04 0xb6 0x01>;
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			dma-names = "rx0\0rx1\0rx2\0rx3\0rx4\0rx5";
+			compatible = "ti,j721e-csi2rx";
+			ranges;
+			status = "disabled";
+			reg = <0x00 0x30102000 0x00 0x1000>;
+			phandle = <0x169>;
+			dmas = <0x1b 0x00 0x5000 0x00 0x1b 0x00 0x5001 0x00 0x1b 0x00 0x5002 0x00 0x1b 0x00 0x5003 0x00 0x1b 0x00 0x5004 0x00 0x1b 0x00 0x5005 0x00>;
+
+			csi-bridge@30101000 {
+				power-domains = <0x04 0xb6 0x01>;
+				phy-names = "dphy";
+				clock-names = "sys_clk\0p_clk\0pixel_if0_clk\0pixel_if1_clk\0pixel_if2_clk\0pixel_if3_clk";
+				clocks = <0x03 0xb6 0x00 0x03 0xb6 0x03 0x03 0xb6 0x00 0x03 0xb6 0x00 0x03 0xb6 0x04 0x03 0xb6 0x04>;
+				compatible = "cdns,csi2rx";
+				phys = <0x44>;
+				reg = <0x00 0x30101000 0x00 0x1000>;
+				phandle = <0x16a>;
+
+				ports {
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+
+					port@0 {
+						status = "disabled";
+						reg = <0x00>;
+						phandle = <0x16b>;
+					};
+
+					port@3 {
+						status = "disabled";
+						reg = <0x03>;
+						phandle = <0x16e>;
+					};
+
+					port@1 {
+						status = "disabled";
+						reg = <0x01>;
+						phandle = <0x16c>;
+					};
+
+					port@4 {
+						status = "disabled";
+						reg = <0x04>;
+						phandle = <0x16f>;
+					};
+
+					port@2 {
+						status = "disabled";
+						reg = <0x02>;
+						phandle = <0x16d>;
+					};
+				};
+			};
+		};
+
+		gpu@fd80000 {
+			power-domains = <0x04 0xed 0x01 0x04 0xf2 0x01>;
+			clock-names = "core";
+			assigned-clocks = <0x03 0xed 0x03>;
+			power-domain-names = "firmware\0dust";
+			assigned-clock-rates = <0x2faf0800>;
+			interrupts = <0x00 0xf1 0x04>;
+			clocks = <0x03 0xed 0x03>;
+			compatible = "ti,am62p-pvr\0img,pvr-bxs64";
+			reg = <0x00 0xfd80000 0x00 0x80000>;
+			phandle = <0x168>;
+		};
+
+		mailbox@29010000 {
+			interrupts = <0x00 0x4d 0x04>;
+			ti,mbox-num-users = <0x04>;
+			#mbox-cells = <0x01>;
+			ti,mbox-num-fifos = <0x10>;
+			compatible = "ti,am64-mailbox";
+			status = "okay";
+			reg = <0x00 0x29010000 0x00 0x200>;
+			phandle = <0x0b>;
+
+			mbox-mcu-r5-0 {
+				ti,mbox-rx = <0x00 0x00 0x00>;
+				phandle = <0x0c>;
+				ti,mbox-tx = <0x01 0x00 0x00>;
+			};
+		};
+
+		watchdog@e020000 {
+			power-domains = <0x04 0x7f 0x01>;
+			assigned-clocks = <0x03 0x7f 0x00>;
+			assigned-clock-parents = <0x03 0x7f 0x02>;
+			clocks = <0x03 0x7f 0x00>;
+			compatible = "ti,j7-rti-wdt";
+			reg = <0x00 0xe020000 0x00 0x100>;
+			phandle = <0x15f>;
+		};
+
+		timer@2460000 {
+			power-domains = <0x04 0x2a 0x01>;
+			clock-names = "fck";
+			assigned-clocks = <0x03 0x2a 0x02>;
+			assigned-clock-parents = <0x03 0x2a 0x03>;
+			interrupts = <0x00 0x7e 0x04>;
+			clocks = <0x03 0x2a 0x02>;
+			compatible = "ti,am654-timer";
+			ti,timer-pwm;
+			reg = <0x00 0x2460000 0x00 0x400>;
+			phandle = <0x137>;
+		};
+
+		ticsi2rx@30142000 {
+			power-domains = <0x04 0xf8 0x01>;
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			dma-names = "rx0\0rx1\0rx2\0rx3";
+			compatible = "ti,j721e-csi2rx";
+			ranges;
+			status = "disabled";
+			reg = <0x00 0x30142000 0x00 0x1000>;
+			phandle = <0x17a>;
+			dmas = <0x1b 0x00 0x5200 0x00 0x1b 0x00 0x5201 0x00 0x1b 0x00 0x5202 0x00 0x1b 0x00 0x5203 0x00>;
+
+			csi-bridge@30141000 {
+				power-domains = <0x04 0xf8 0x01>;
+				phy-names = "dphy";
+				clock-names = "sys_clk\0p_clk\0pixel_if0_clk\0pixel_if1_clk\0pixel_if2_clk\0pixel_if3_clk";
+				clocks = <0x03 0xf8 0x00 0x03 0xf8 0x03 0x03 0xf8 0x00 0x03 0xf8 0x00 0x03 0xf8 0x04 0x03 0xf8 0x04>;
+				compatible = "cdns,csi2rx";
+				phys = <0x49>;
+				reg = <0x00 0x30141000 0x00 0x1000>;
+				phandle = <0x17b>;
+
+				ports {
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+
+					port@0 {
+						status = "disabled";
+						reg = <0x00>;
+						phandle = <0x17c>;
+					};
+
+					port@3 {
+						status = "disabled";
+						reg = <0x03>;
+						phandle = <0x17f>;
+					};
+
+					port@1 {
+						status = "disabled";
+						reg = <0x01>;
+						phandle = <0x17d>;
+					};
+
+					port@4 {
+						status = "disabled";
+						reg = <0x04>;
+						phandle = <0x180>;
+					};
+
+					port@2 {
+						status = "disabled";
+						reg = <0x02>;
+						phandle = <0x17e>;
+					};
+				};
+			};
+		};
+
+		bus@fc00000 {
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			compatible = "simple-bus";
+			ranges;
+			reg = <0x00 0xfc00000 0x00 0x70000>;
+			phandle = <0x14e>;
+
+			spi@fc40000 {
+				power-domains = <0x04 0x4b 0x01>;
+				#address-cells = <0x01>;
+				assigned-clocks = <0x03 0x4b 0x07>;
+				assigned-clock-parents = <0x03 0x4b 0x08>;
+				assigned-clock-rates = <0x9ef21aa>;
+				interrupts = <0x00 0x8b 0x04>;
+				clocks = <0x03 0x4b 0x07>;
+				cdns,fifo-width = <0x04>;
+				#size-cells = <0x00>;
+				cdns,trigger-address = <0x00>;
+				compatible = "ti,am654-ospi\0cdns,qspi-nor";
+				status = "disabled";
+				reg = <0x00 0xfc40000 0x00 0x100 0x05 0x00 0x01 0x00>;
+				phandle = <0x14f>;
+				cdns,fifo-depth = <0x100>;
+			};
+		};
+
+		crypto@40900000 {
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			dma-names = "tx\0rx1\0rx2";
+			compatible = "ti,am62-sa3ul";
+			ranges = <0x00 0x40900000 0x00 0x40900000 0x00 0x30000>;
+			reg = <0x00 0x40900000 0x00 0x1200>;
+			phandle = <0xfa>;
+			dmas = <0x19 0xf501 0x00 0x19 0x7506 0x00 0x19 0x7507 0x00>;
+		};
+
+		bus@b00000 {
+			#address-cells = <0x02>;
+			bootph-all;
+			#size-cells = <0x02>;
+			compatible = "simple-bus";
+			ranges = <0x00 0xb00000 0x00 0xb00000 0x00 0x2400 0x00 0x2b000000 0x00 0x2b000000 0x00 0x300400 0x00 0x43000000 0x00 0x43000000 0x00 0x20000 0x00 0x78000000 0x00 0x78000000 0x00 0x8000 0x00 0x78100000 0x00 0x78100000 0x00 0x8000>;
+			phandle = <0xe9>;
+
+			watchdog@2b000000 {
+				power-domains = <0x04 0x84 0x01>;
+				assigned-clocks = <0x03 0x84 0x00>;
+				assigned-clock-parents = <0x03 0x84 0x02>;
+				clocks = <0x03 0x84 0x00>;
+				compatible = "ti,j7-rti-wdt";
+				status = "reserved";
+				reg = <0x00 0x2b000000 0x00 0x100>;
+				phandle = <0xf3>;
+			};
+
+			rtc@2b1f0000 {
+				power-domains = <0x04 0x75 0x01>;
+				clock-names = "vbus\0osc32k";
+				wakeup-source;
+				interrupts = <0x00 0x64 0x04>;
+				clocks = <0x03 0x75 0x06 0x03 0x75 0x00>;
+				compatible = "ti,am62-rtc";
+				reg = <0x00 0x2b1f0000 0x00 0x100>;
+				phandle = <0xf2>;
+			};
+
+			r5fss@78000000 {
+				power-domains = <0x04 0x77 0x01>;
+				#address-cells = <0x01>;
+				#size-cells = <0x01>;
+				compatible = "ti,am62-r5fss";
+				ranges = <0x78000000 0x00 0x78000000 0x8000 0x78100000 0x00 0x78100000 0x8000>;
+				status = "okay";
+				phandle = <0xf4>;
+
+				r5f@78000000 {
+					ti,btcm-enable = <0x01>;
+					ti,sci = <0x06>;
+					reg-names = "atcm\0btcm";
+					firmware-name = "j722s-wkup-r5f0_0-fw";
+					resets = <0x09 0x79 0x01>;
+					memory-region = <0x16 0x17>;
+					compatible = "ti,am62-r5f";
+					reg = <0x78000000 0x8000 0x78100000 0x8000>;
+					ti,sci-dev-id = <0x79>;
+					phandle = <0xf5>;
+					mboxes = <0x14 0x15>;
+					ti,atcm-enable = <0x01>;
+					ti,sci-proc-ids = <0x01 0xff>;
+					ti,loczrama = <0x01>;
+				};
+			};
+
+			i2c@2b200000 {
+				power-domains = <0x04 0x6b 0x01>;
+				symlink = "hat/wkup_i2c0";
+				pinctrl-names = "default";
+				#address-cells = <0x01>;
+				pinctrl-0 = <0x10>;
+				clock-names = "fck";
+				bootph-all;
+				interrupts = <0x00 0xa5 0x04>;
+				clocks = <0x03 0x6b 0x04>;
+				#size-cells = <0x00>;
+				clock-frequency = <0x186a0>;
+				compatible = "ti,am64-i2c\0ti,omap4-i2c";
+				status = "okay";
+				reg = <0x00 0x2b200000 0x00 0x100>;
+				phandle = <0xeb>;
+
+				pmic@30 {
+					system-power-controller;
+					pinctrl-names = "default";
+					ti,power-button;
+					pinctrl-0 = <0x13>;
+					bootph-all;
+					interrupts = <0x00 0xe0 0x04>;
+					interrupt-parent = <0x01>;
+					compatible = "ti,tps65219";
+					#interrupt-cells = <0x01>;
+					reg = <0x30>;
+					buck1-supply = <0x11>;
+					ldo1-supply = <0x12>;
+					phandle = <0xec>;
+					buck2-supply = <0x11>;
+					buck3-supply = <0x11>;
+					ldo3-supply = <0x12>;
+					ldo4-supply = <0x12>;
+					interrupt-controller;
+
+					regulators {
+
+						ldo4 {
+							regulator-max-microvolt = <0x1b7740>;
+							regulator-boot-on;
+							regulator-always-on;
+							regulator-min-microvolt = <0x1b7740>;
+							regulator-name = "VDDA_PLL_1V8";
+							phandle = <0xf0>;
+						};
+
+						ldo2 {
+							regulator-max-microvolt = <0x124f80>;
+							regulator-boot-on;
+							regulator-always-on;
+							regulator-min-microvolt = <0x124f80>;
+							regulator-name = "VDD_1V2";
+							phandle = <0x2a>;
+						};
+
+						buck1 {
+							regulator-max-microvolt = <0x325aa0>;
+							regulator-boot-on;
+							regulator-always-on;
+							regulator-min-microvolt = <0x325aa0>;
+							regulator-name = "VDD_3V3";
+							phandle = <0xed>;
+						};
+
+						ldo3 {
+							regulator-max-microvolt = <0x1b7740>;
+							regulator-boot-on;
+							regulator-always-on;
+							regulator-min-microvolt = <0x1b7740>;
+							regulator-name = "VDDA_PHY_1V8";
+							phandle = <0xef>;
+						};
+
+						buck2 {
+							regulator-max-microvolt = <0x1b7740>;
+							regulator-boot-on;
+							regulator-always-on;
+							regulator-min-microvolt = <0x1b7740>;
+							regulator-name = "VDD_1V8";
+							phandle = <0x29>;
+						};
+
+						ldo1 {
+							regulator-max-microvolt = <0x325aa0>;
+							regulator-boot-on;
+							regulator-always-on;
+							regulator-min-microvolt = <0x325aa0>;
+							regulator-name = "VDDSHV5_SDIO";
+							phandle = <0xee>;
+							regulator-allow-bypass;
+						};
+					};
+				};
+
+				eeprom@50 {
+					compatible = "atmel,24c32";
+					reg = <0x50>;
+				};
+
+				rtc@68 {
+					compatible = "dallas,ds1340";
+					reg = <0x68>;
+					phandle = <0xf1>;
+				};
+			};
+
+			syscon@43000000 {
+				#address-cells = <0x01>;
+				bootph-all;
+				#size-cells = <0x01>;
+				compatible = "syscon\0simple-mfd";
+				ranges = <0x00 0x00 0x43000000 0x20000>;
+				reg = <0x00 0x43000000 0x00 0x20000>;
+				phandle = <0x3b>;
+
+				chipid@14 {
+					bootph-all;
+					compatible = "ti,am654-chipid";
+					reg = <0x14 0x04>;
+					phandle = <0xea>;
+				};
+			};
+
+			target-module@2b300050 {
+				power-domains = <0x04 0x72 0x01>;
+				#address-cells = <0x01>;
+				clock-names = "fck";
+				reg-names = "rev\0sysc\0syss";
+				ti,syss-mask = <0x01>;
+				clocks = <0x03 0x72 0x00>;
+				#size-cells = <0x01>;
+				ti,sysc-sidle = <0x00 0x01 0x02 0x03>;
+				compatible = "ti,sysc-omap2\0ti,sysc";
+				ti,sysc-mask = <0x07>;
+				ranges = <0x00 0x00 0x2b300000 0x100000>;
+				ti,no-reset-on-init;
+				reg = <0x00 0x2b300050 0x00 0x04 0x00 0x2b300054 0x00 0x04 0x00 0x2b300058 0x00 0x04>;
+
+				serial@0 {
+					pinctrl-names = "default";
+					pinctrl-0 = <0x0f>;
+					bootph-all;
+					interrupts = <0x00 0xba 0x04>;
+					compatible = "ti,am64-uart\0ti,am654-uart";
+					status = "reserved";
+					reg = <0x00 0x100>;
+					phandle = <0x21>;
+				};
+			};
+
+			temperature-sensor@b00000 {
+				power-domains = <0x04 0x5f 0x01>;
+				#thermal-sensor-cells = <0x01>;
+				compatible = "ti,j7200-vtm";
+				reg = <0x00 0xb00000 0x00 0x400 0x00 0xb01000 0x00 0x400>;
+				phandle = <0x56>;
+			};
+		};
+
+		pwm@23120000 {
+			power-domains = <0x04 0x35 0x01>;
+			clock-names = "fck";
+			clocks = <0x03 0x35 0x00>;
+			#pwm-cells = <0x03>;
+			compatible = "ti,am3352-ecap";
+			status = "okay";
+			reg = <0x00 0x23120000 0x00 0x100>;
+			phandle = <0x157>;
+		};
+
+		mmc@fa20000 {
+			power-domains = <0x04 0xb8 0x01>;
+			ti,otap-del-sel-legacy = <0x00>;
+			pinctrl-names = "default";
+			#address-cells = <0x01>;
+			pinctrl-0 = <0x37 0x38>;
+			clock-names = "clk_ahb\0clk_xin";
+			assigned-clocks = <0x03 0x9d 0xae>;
+			assigned-clock-parents = <0x03 0x9d 0xaf>;
+			bus-width = <0x04>;
+			non-removable;
+			ti,otap-del-sel-sd-hs = <0x00>;
+			ti,fails-without-test-cd;
+			interrupts = <0x00 0x52 0x04>;
+			ti,otap-del-sel-sdr104 = <0x06>;
+			ti,itap-del-sel-sd-hs = <0x00>;
+			clocks = <0x03 0xb8 0x05 0x03 0xb8 0x06>;
+			#size-cells = <0x00>;
+			vmmc-supply = <0x25>;
+			keep-power-in-suspend;
+			ti,clkbuf-sel = <0x07>;
+			ti,otap-del-sel-sdr50 = <0x0c>;
+			ti,otap-del-sel-sdr12 = <0x0f>;
+			ti,itap-del-sel-sdr12 = <0x00>;
+			cap-power-off-card;
+			ti,otap-del-sel-ddr50 = <0x09>;
+			compatible = "ti,am62-sdhci";
+			status = "okay";
+			ti,driver-strength-ohm = <0x32>;
+			reg = <0x00 0xfa20000 0x00 0x1000 0x00 0xfa28000 0x00 0x400>;
+			phandle = <0x14a>;
+			ti,otap-del-sel-sdr25 = <0x0f>;
+			ti,itap-del-sel-sdr25 = <0x00>;
+			ti,itap-del-sel-legacy = <0x00>;
+
+			wlcore@2 {
+				pinctrl-names = "default";
+				pinctrl-0 = <0x39>;
+				interrupts = <0x05 0x01>;
+				interrupt-parent = <0x3a>;
+				compatible = "ti,cc33xx";
+				reg = <0x02>;
+				phandle = <0x14b>;
+			};
+		};
+
+		i2c@20020000 {
+			power-domains = <0x04 0x68 0x01>;
+			symlink = "hat/csi0";
+			pinctrl-names = "default";
+			#address-cells = <0x01>;
+			pinctrl-0 = <0x2e>;
+			clock-names = "fck";
+			interrupts = <0x00 0xa3 0x04>;
+			clocks = <0x03 0x68 0x02>;
+			#size-cells = <0x00>;
+			clock-frequency = <0x61a80>;
+			compatible = "ti,am64-i2c\0ti,omap4-i2c";
+			status = "okay";
+			reg = <0x00 0x20020000 0x00 0x100>;
+			phandle = <0x142>;
+		};
+
+		interrupt-controller@a00000 {
+			ti,interrupt-ranges = <0x00 0x20 0x10>;
+			ti,intr-trigger-type = <0x01>;
+			ti,sci = <0x06>;
+			interrupt-parent = <0x01>;
+			compatible = "ti,sci-intr";
+			#interrupt-cells = <0x01>;
+			reg = <0x00 0xa00000 0x00 0x800>;
+			ti,sci-dev-id = <0x03>;
+			phandle = <0x31>;
+			interrupt-controller;
+		};
+
+		serial@2820000 {
+			power-domains = <0x04 0x99 0x01>;
+			clock-names = "fclk";
+			interrupts = <0x00 0xb4 0x04>;
+			clocks = <0x03 0x99 0x00>;
+			compatible = "ti,am64-uart\0ti,am654-uart";
+			status = "disabled";
+			reg = <0x00 0x2820000 0x00 0x100>;
+			phandle = <0x13b>;
+		};
+
+		serial@2860000 {
+			power-domains = <0x04 0x9e 0x01>;
+			symlink = "board/bluetooth/uart";
+			pinctrl-names = "default";
+			pinctrl-0 = <0x24>;
+			clock-names = "fclk";
+			bootph-all;
+			interrupts = <0x00 0xb8 0x04>;
+			clocks = <0x03 0x9e 0x00>;
+			compatible = "ti,am64-uart\0ti,am654-uart";
+			status = "okay";
+			reg = <0x00 0x2860000 0x00 0x100>;
+			phandle = <0x13f>;
+
+			bluetooth {
+				max-speed = <0x1c200>;
+				cc33xx-supply = <0x25>;
+				compatible = "ti,cc33xx-bt";
+			};
+		};
+
+		counter@23220000 {
+			power-domains = <0x04 0x3e 0x01>;
+			clock-names = "fck";
+			interrupts = <0x00 0x76 0x01>;
+			clocks = <0x03 0x3e 0x00>;
+			compatible = "ti,am3352-eqep";
+			status = "disabled";
+			reg = <0x00 0x23220000 0x00 0x100>;
+			phandle = <0x15a>;
+		};
+
+		bus@100000 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			compatible = "simple-bus";
+			ranges = <0x00 0x00 0x100000 0x20000>;
+			reg = <0x00 0x100000 0x00 0x20000>;
+			phandle = <0xf6>;
+
+			clock-controller@4130 {
+				#clock-cells = <0x01>;
+				compatible = "ti,am62-epwm-tbclk";
+				reg = <0x4130 0x04>;
+				phandle = <0x41>;
+			};
+
+			mux-controller@4080 {
+				idle-states = <0x00 0x00>;
+				mux-reg-masks = <0x00 0x03 0x10 0x03>;
+				compatible = "reg-mux";
+				reg = <0x4080 0x14>;
+				phandle = <0xf7>;
+				#mux-control-cells = <0x01>;
+			};
+
+			phy@4044 {
+				#phy-cells = <0x01>;
+				compatible = "ti,am654-phy-gmii-sel";
+				reg = <0x4044 0x08>;
+				phandle = <0x3e>;
+			};
+
+			dss-oldi-io-ctrl@8600 {
+				compatible = "syscon";
+				reg = <0x8600 0x200>;
+				phandle = <0x43>;
+			};
+		};
+
+		dsp@7e000000 {
+			ti,sci = <0x06>;
+			reg-names = "l2sram";
+			firmware-name = "j722s-c71_0-fw";
+			resets = <0x09 0xd0 0x01>;
+			memory-region = <0x51 0x52>;
+			compatible = "ti,am62a-c7xv-dsp";
+			status = "okay";
+			reg = <0x00 0x7e000000 0x00 0x200000>;
+			ti,sci-dev-id = <0xd0>;
+			phandle = <0x18a>;
+			mboxes = <0x4f 0x50>;
+			ti,sci-proc-ids = <0x30 0xff>;
+		};
+
+		pwm@23020000 {
+			power-domains = <0x04 0x58 0x01>;
+			clock-names = "tbclk\0fck";
+			clocks = <0x41 0x02 0x03 0x58 0x00>;
+			#pwm-cells = <0x03>;
+			compatible = "ti,am64-epwm\0ti,am3352-ehrpwm";
+			status = "okay";
+			reg = <0x00 0x23020000 0x00 0x100>;
+			phandle = <0xc1>;
+		};
+
+		can@20701000 {
+			power-domains = <0x04 0x62 0x01>;
+			clock-names = "hclk\0cclk";
+			reg-names = "m_can\0message_ram";
+			interrupts = <0x00 0x9b 0x04 0x00 0x9c 0x04>;
+			clocks = <0x03 0x62 0x06 0x03 0x62 0x01>;
+			compatible = "bosch,m_can";
+			status = "disabled";
+			interrupt-names = "int0\0int1";
+			reg = <0x00 0x20701000 0x00 0x200 0x00 0x20708000 0x00 0x8000>;
+			phandle = <0x15b>;
+			bosch,mram-cfg = <0x00 0x80 0x40 0x40 0x40 0x40 0x20 0x20>;
+		};
+
+		mailbox@43600000 {
+			reg-names = "target_data\0rt\0scfg";
+			bootph-all;
+			#mbox-cells = <0x01>;
+			compatible = "ti,am654-secure-proxy";
+			status = "disabled";
+			reg = <0x00 0x43600000 0x00 0x10000 0x00 0x44880000 0x00 0x20000 0x00 0x44860000 0x00 0x20000>;
+			phandle = <0xfb>;
+		};
+
+		timer@2430000 {
+			power-domains = <0x04 0x27 0x01>;
+			clock-names = "fck";
+			assigned-clocks = <0x03 0x27 0x02>;
+			assigned-clock-parents = <0x03 0x27 0x03>;
+			interrupts = <0x00 0x7b 0x04>;
+			clocks = <0x03 0x27 0x02>;
+			compatible = "ti,am654-timer";
+			ti,timer-pwm;
+			reg = <0x00 0x2430000 0x00 0x400>;
+			phandle = <0x134>;
+		};
+
+		dsi@30500000 {
+			power-domains = <0x04 0xe7 0x01>;
+			#address-cells = <0x01>;
+			phy-names = "dphy";
+			clock-names = "dsi_p_clk\0dsi_sys_clk";
+			interrupts = <0x00 0x56 0x04>;
+			clocks = <0x03 0xe7 0x02 0x03 0xe7 0x05>;
+			#size-cells = <0x00>;
+			interrupt-parent = <0x01>;
+			compatible = "ti,j721e-dsi";
+			status = "disabled";
+			phys = <0x47>;
+			reg = <0x00 0x30500000 0x00 0x100000 0x00 0x30270000 0x00 0x100>;
+			phandle = <0x172>;
+
+			bridge@0 {
+				status = "disabled";
+			};
+		};
+
+		gpio@600000 {
+			power-domains = <0x04 0x4d 0x01>;
+			pinctrl-names = "default";
+			ti,davinci-gpio-unbanked = <0x00>;
+			clock-names = "gpio";
+			gpio-controller;
+			gpio-line-names = [00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 53 42 5f 52 53 54 00 47 50 49 4f 32 37 00 00 00 47 50 49 4f 32 36 00 00 47 50 49 4f 34 00 00 00 47 50 49 4f 32 32 00 47 50 49 4f 32 35 00 00 00];
+			interrupts = <0xbe 0xbf 0xc0 0xc1 0xc2 0xc3>;
+			clocks = <0x03 0x4d 0x00>;
+			interrupt-parent = <0x31>;
+			ti,ngpio = <0x57>;
+			compatible = "ti,am64-gpio\0ti,keystone-gpio";
+			#interrupt-cells = <0x02>;
+			status = "okay";
+			reg = <0x00 0x600000 0x00 0x100>;
+			phandle = <0x3a>;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x32 0x00 0x00 0x20 0x32 0x20 0x21 0x26 0x32 0x46 0x48 0x11>;
+			interrupt-controller;
+		};
+
+		spi@20100000 {
+			power-domains = <0x04 0x8d 0x01>;
+			#address-cells = <0x01>;
+			interrupts = <0x00 0xac 0x04>;
+			clocks = <0x03 0x8d 0x00>;
+			#size-cells = <0x00>;
+			compatible = "ti,am654-mcspi\0ti,omap4-mcspi";
+			status = "disabled";
+			reg = <0x00 0x20100000 0x00 0x400>;
+			phandle = <0x145>;
+		};
+
+		mailbox@29020000 {
+			interrupts = <0x00 0x6c 0x04>;
+			ti,mbox-num-users = <0x04>;
+			#mbox-cells = <0x01>;
+			ti,mbox-num-fifos = <0x10>;
+			compatible = "ti,am64-mailbox";
+			status = "okay";
+			reg = <0x00 0x29020000 0x00 0x200>;
+			phandle = <0x4f>;
+
+			mbox-c7x-0 {
+				ti,mbox-rx = <0x00 0x00 0x00>;
+				phandle = <0x50>;
+				ti,mbox-tx = <0x01 0x00 0x00>;
+			};
+		};
+
+		phy@30130000 {
+			power-domains = <0x04 0xfb 0x01>;
+			#phy-cells = <0x00>;
+			compatible = "cdns,dphy-rx";
+			status = "disabled";
+			reg = <0x00 0x30130000 0x00 0x1100>;
+			phandle = <0x48>;
+		};
+
+		e5010@fd20000 {
+			power-domains = <0x04 0xc9 0x01>;
+			clock-names = "core_clk";
+			reg-names = "regjasper\0regmmu";
+			interrupts = <0x00 0x62 0x04>;
+			clocks = <0x03 0xc9 0x00>;
+			compatible = "img,e5010-jpeg-enc";
+			reg = <0x00 0xfd20000 0x00 0x100 0x00 0xfd20200 0x00 0x200>;
+			phandle = <0x18c>;
+		};
+
+		watchdog@e030000 {
+			power-domains = <0x04 0x80 0x01>;
+			assigned-clocks = <0x03 0x80 0x00>;
+			assigned-clock-parents = <0x03 0x80 0x02>;
+			clocks = <0x03 0x80 0x00>;
+			compatible = "ti,j7-rti-wdt";
+			reg = <0x00 0xe030000 0x00 0x100>;
+			phandle = <0x160>;
+		};
+
+		timer@2470000 {
+			power-domains = <0x04 0x2b 0x01>;
+			clock-names = "fck";
+			assigned-clocks = <0x03 0x2b 0x02>;
+			assigned-clock-parents = <0x03 0x2b 0x03>;
+			interrupts = <0x00 0x7f 0x04>;
+			clocks = <0x03 0x2b 0x02>;
+			compatible = "ti,am654-timer";
+			ti,timer-pwm;
+			reg = <0x00 0x2470000 0x00 0x400>;
+			phandle = <0x138>;
+		};
+
+		spinlock@2a000000 {
+			compatible = "ti,am64-hwspinlock";
+			reg = <0x00 0x2a000000 0x00 0x1000>;
+			phandle = <0x154>;
+			#hwlock-cells = <0x01>;
+		};
+
+		phy@30170000 {
+			power-domains = <0x04 0xfd 0x01>;
+			#phy-cells = <0x00>;
+			compatible = "cdns,dphy-rx";
+			status = "disabled";
+			reg = <0x00 0x30170000 0x00 0x1100>;
+			phandle = <0x4a>;
+		};
+
+		dss@30220000 {
+			power-domains = <0x04 0xe8 0x01 0x04 0xf4 0x01>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x45>;
+			clock-names = "fck\0vp1\0vp2";
+			reg-names = "common\0vidl1\0vid\0ovr1\0ovr2\0vp1\0vp2";
+			assigned-clocks = <0x03 0xf1 0x00 0x03 0xf0 0x00 0x03 0xf5 0x00>;
+			assigned-clock-parents = <0x03 0xf1 0x02 0x03 0xf0 0x01 0x03 0xf5 0x02>;
+			interrupts = <0x00 0x1e 0x04>;
+			clocks = <0x03 0xe8 0x08 0x03 0xe8 0x00 0x03 0xe8 0x04>;
+			ti,am65x-oldi-io-ctrl = <0x43>;
+			compatible = "ti,am62p52-dss";
+			status = "okay";
+			reg = <0x00 0x30220000 0x00 0x1000 0x00 0x30222000 0x00 0x1000 0x00 0x30226000 0x00 0x1000 0x00 0x30227000 0x00 0x1000 0x00 0x30228000 0x00 0x1000 0x00 0x3022a000 0x00 0x1000 0x00 0x3022b000 0x00 0x1000>;
+			phandle = <0x170>;
+
+			ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				phandle = <0x171>;
+
+				port@0 {
+					reg = <0x00>;
+
+					endpoint {
+						remote-endpoint = <0x46>;
+						phandle = <0x2c>;
+					};
+				};
+			};
+		};
+
+		interrupt-controller@1800000 {
+			#address-cells = <0x02>;
+			interrupts = <0x01 0x09 0x04>;
+			#size-cells = <0x02>;
+			compatible = "arm,gic-v3";
+			ranges;
+			#interrupt-cells = <0x03>;
+			reg = <0x00 0x1800000 0x00 0x10000 0x00 0x1880000 0x00 0xc0000 0x01 0x00 0x00 0x2000 0x01 0x10000 0x00 0x1000 0x01 0x20000 0x00 0x2000>;
+			phandle = <0x01>;
+			interrupt-controller;
+
+			msi-controller@1820000 {
+				socionext,synquacer-pre-its = <0x1000000 0x400000>;
+				msi-controller;
+				compatible = "arm,gic-v3-its";
+				reg = <0x00 0x1820000 0x00 0x10000>;
+				phandle = <0x6a>;
+				#msi-cells = <0x01>;
+			};
+		};
+
+		audio-controller@2b00000 {
+			power-domains = <0x04 0xbe 0x01>;
+			clock-names = "fck";
+			reg-names = "mpu\0dat";
+			assigned-clocks = <0x03 0xbe 0x00>;
+			assigned-clock-parents = <0x03 0xbe 0x02>;
+			interrupts = <0x00 0xec 0x04 0x00 0xeb 0x04>;
+			clocks = <0x03 0xbe 0x00>;
+			dma-names = "tx\0rx";
+			compatible = "ti,am33xx-mcasp-audio";
+			status = "disabled";
+			interrupt-names = "tx\0rx";
+			reg = <0x00 0x2b00000 0x00 0x2000 0x00 0x2b08000 0x00 0x400>;
+			phandle = <0x164>;
+			dmas = <0x18 0x00 0xc500 0x00 0x18 0x00 0x4500 0x00>;
+		};
+
+		i2c@20030000 {
+			power-domains = <0x04 0x69 0x01>;
+			#address-cells = <0x01>;
+			clock-names = "fck";
+			interrupts = <0x00 0xa4 0x04>;
+			clocks = <0x03 0x69 0x02>;
+			#size-cells = <0x00>;
+			compatible = "ti,am64-i2c\0ti,omap4-i2c";
+			status = "disabled";
+			reg = <0x00 0x20030000 0x00 0x100>;
+			phandle = <0x143>;
+		};
+
+		r5fss@78400000 {
+			power-domains = <0x04 0x105 0x01>;
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			compatible = "ti,am62-r5fss";
+			ranges = <0x78400000 0x00 0x78400000 0x8000 0x78500000 0x00 0x78500000 0x8000>;
+			status = "okay";
+			phandle = <0x188>;
+
+			r5f@78400000 {
+				ti,btcm-enable = <0x01>;
+				ti,sci = <0x06>;
+				reg-names = "atcm\0btcm";
+				firmware-name = "j722s-main-r5f0_0-fw";
+				resets = <0x09 0x106 0x01>;
+				memory-region = <0x4d 0x4e>;
+				compatible = "ti,am62-r5f";
+				reg = <0x78400000 0x8000 0x78500000 0x8000>;
+				ti,sci-dev-id = <0x106>;
+				phandle = <0x189>;
+				mboxes = <0x4b 0x4c>;
+				ti,atcm-enable = <0x01>;
+				ti,sci-proc-ids = <0x04 0xff>;
+				ti,loczrama = <0x01>;
+			};
+		};
+
+		sram@70000000 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			compatible = "mmio-sram";
+			ranges = <0x00 0x00 0x70000000 0x40000>;
+			reg = <0x00 0x70000000 0x00 0x40000>;
+			phandle = <0x2f>;
+		};
+
+		bus@48000000 {
+			dma-ranges;
+			#address-cells = <0x02>;
+			bootph-all;
+			#size-cells = <0x02>;
+			compatible = "simple-bus";
+			ranges = <0x00 0x48000000 0x00 0x48000000 0x00 0x6400000>;
+			ti,sci-dev-id = <0x19>;
+			phandle = <0xf8>;
+
+			dma-controller@485c0000 {
+				ti,sci-rm-range-rflow = <0x2a 0x2c 0x2e 0x32>;
+				ti,sci-rm-range-rchan = <0x29 0x2b 0x2d 0x2f 0x31 0x33>;
+				ti,sci = <0x06>;
+				reg-names = "gcfg\0rchanrt\0tchanrt\0ringrt";
+				bootph-all;
+				ti,sci-rm-range-tflow = <0x10 0x11 0x12 0x13>;
+				compatible = "ti,am64-dmss-pktdma";
+				ti,sci-rm-range-tchan = <0x23 0x24 0x25 0x26>;
+				reg = <0x00 0x485c0000 0x00 0x100 0x00 0x4a800000 0x00 0x20000 0x00 0x4aa00000 0x00 0x40000 0x00 0x4b800000 0x00 0x400000>;
+				ti,sci-dev-id = <0x1e>;
+				phandle = <0x19>;
+				msi-parent = <0x1a>;
+				#dma-cells = <0x02>;
+			};
+
+			interrupt-controller@48000000 {
+				ti,interrupt-ranges = <0x07 0x47 0x15>;
+				ti,sci = <0x06>;
+				interrupt-parent = <0x01>;
+				msi-controller;
+				compatible = "ti,sci-inta";
+				#interrupt-cells = <0x00>;
+				reg = <0x00 0x48000000 0x00 0x100000>;
+				ti,sci-dev-id = <0x1c>;
+				phandle = <0x1a>;
+				ti,unmapped-event-sources = <0x18 0x19>;
+				interrupt-controller;
+			};
+
+			dma-controller@485c0100 {
+				ti,sci-rm-range-bchan = <0x20>;
+				ti,sci-rm-range-rchan = <0x21>;
+				ti,sci = <0x06>;
+				reg-names = "gcfg\0bchanrt\0rchanrt\0tchanrt\0ringrt";
+				bootph-all;
+				compatible = "ti,am64-dmss-bcdma";
+				ti,sci-rm-range-tchan = <0x22>;
+				reg = <0x00 0x485c0100 0x00 0x100 0x00 0x4c000000 0x00 0x20000 0x00 0x4a820000 0x00 0x20000 0x00 0x4aa40000 0x00 0x20000 0x00 0x4bc00000 0x00 0x100000>;
+				ti,sci-dev-id = <0x1a>;
+				phandle = <0x18>;
+				msi-parent = <0x1a>;
+				#dma-cells = <0x03>;
+			};
+
+			mailbox@4d000000 {
+				reg-names = "target_data\0rt\0scfg";
+				bootph-all;
+				interrupts = <0x00 0x22 0x04>;
+				#mbox-cells = <0x01>;
+				compatible = "ti,am654-secure-proxy";
+				interrupt-names = "rx_012";
+				reg = <0x00 0x4d000000 0x00 0x80000 0x00 0x4a600000 0x00 0x80000 0x00 0x4a400000 0x00 0x80000>;
+				phandle = <0x1d>;
+			};
+		};
+
+		serial@2830000 {
+			power-domains = <0x04 0x9a 0x01>;
+			clock-names = "fclk";
+			interrupts = <0x00 0xb5 0x04>;
+			clocks = <0x03 0x9a 0x00>;
+			compatible = "ti,am64-uart\0ti,am654-uart";
+			status = "disabled";
+			reg = <0x00 0x2830000 0x00 0x100>;
+			phandle = <0x13c>;
+		};
+
+		timer@2400000 {
+			power-domains = <0x04 0x24 0x01>;
+			clock-names = "fck";
+			assigned-clocks = <0x03 0x24 0x02>;
+			assigned-clock-parents = <0x03 0x24 0x03>;
+			bootph-all;
+			interrupts = <0x00 0x78 0x04>;
+			clocks = <0x03 0x24 0x02>;
+			compatible = "ti,am654-timer";
+			ti,timer-pwm;
+			reg = <0x00 0x2400000 0x00 0x400>;
+			phandle = <0x131>;
+		};
+
+		watchdog@e000000 {
+			power-domains = <0x04 0x7d 0x01>;
+			assigned-clocks = <0x03 0x7d 0x00>;
+			assigned-clock-parents = <0x03 0x7d 0x02>;
+			clocks = <0x03 0x7d 0x00>;
+			compatible = "ti,j7-rti-wdt";
+			reg = <0x00 0xe000000 0x00 0x100>;
+			phandle = <0x15d>;
+		};
+
+		can@20711000 {
+			power-domains = <0x04 0x63 0x01>;
+			clock-names = "hclk\0cclk";
+			reg-names = "m_can\0message_ram";
+			interrupts = <0x00 0xd5 0x04 0x00 0xd6 0x04>;
+			clocks = <0x03 0x63 0x06 0x03 0x63 0x01>;
+			compatible = "bosch,m_can";
+			status = "disabled";
+			interrupt-names = "int0\0int1";
+			reg = <0x00 0x20711000 0x00 0x200 0x00 0x20718000 0x00 0x8000>;
+			phandle = <0x15c>;
+			bosch,mram-cfg = <0x00 0x80 0x40 0x40 0x40 0x40 0x20 0x20>;
+		};
+
+		watchdog@e0f0000 {
+			power-domains = <0x04 0x82 0x01>;
+			assigned-clocks = <0x03 0x82 0x00>;
+			assigned-clock-parents = <0x03 0x82 0x02>;
+			clocks = <0x03 0x82 0x00>;
+			compatible = "ti,j7-rti-wdt";
+			reg = <0x00 0xe0f0000 0x00 0x100>;
+			phandle = <0x161>;
+		};
+
+		timer@2440000 {
+			power-domains = <0x04 0x28 0x01>;
+			clock-names = "fck";
+			assigned-clocks = <0x03 0x28 0x02>;
+			assigned-clock-parents = <0x03 0x28 0x03>;
+			interrupts = <0x00 0x7c 0x04>;
+			clocks = <0x03 0x28 0x02>;
+			compatible = "ti,am654-timer";
+			ti,timer-pwm;
+			reg = <0x00 0x2440000 0x00 0x400>;
+			phandle = <0x135>;
+		};
+
+		system-controller@44043000 {
+			reg-names = "debug_messages";
+			bootph-all;
+			ti,host-id = <0x0c>;
+			ti,partial-io-wakeup-sources = <0x1e 0x1f 0x20 0x21>;
+			compatible = "ti,k2g-sci";
+			reg = <0x00 0x44043000 0x00 0xfe0>;
+			phandle = <0x06>;
+			mboxes = <0x1d 0x0c 0x1d 0x0d>;
+			mbox-names = "rx\0tx";
+
+			clock-controller {
+				bootph-all;
+				#clock-cells = <0x02>;
+				compatible = "ti,k2g-sci-clk";
+				phandle = <0x03>;
+			};
+
+			reset-controller {
+				#reset-cells = <0x02>;
+				bootph-all;
+				compatible = "ti,sci-reset";
+				phandle = <0x09>;
+			};
+
+			power-controller {
+				bootph-all;
+				#power-domain-cells = <0x02>;
+				compatible = "ti,sci-pm-domain";
+				phandle = <0x04>;
+			};
+		};
+
+		ticsi2rx@30122000 {
+			power-domains = <0x04 0xf7 0x01>;
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			dma-names = "rx0\0rx1\0rx2\0rx3";
+			compatible = "ti,j721e-csi2rx";
+			ranges;
+			status = "disabled";
+			reg = <0x00 0x30122000 0x00 0x1000>;
+			phandle = <0x173>;
+			dmas = <0x1b 0x00 0x5100 0x00 0x1b 0x00 0x5101 0x00 0x1b 0x00 0x5102 0x00 0x1b 0x00 0x5103 0x00>;
+
+			csi-bridge@30121000 {
+				power-domains = <0x04 0xf7 0x01>;
+				phy-names = "dphy";
+				clock-names = "sys_clk\0p_clk\0pixel_if0_clk\0pixel_if1_clk\0pixel_if2_clk\0pixel_if3_clk";
+				clocks = <0x03 0xf7 0x00 0x03 0xf7 0x03 0x03 0xf7 0x00 0x03 0xf7 0x00 0x03 0xf7 0x04 0x03 0xf7 0x04>;
+				compatible = "cdns,csi2rx";
+				phys = <0x48>;
+				reg = <0x00 0x30121000 0x00 0x1000>;
+				phandle = <0x174>;
+
+				ports {
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+
+					port@0 {
+						status = "disabled";
+						reg = <0x00>;
+						phandle = <0x175>;
+					};
+
+					port@3 {
+						status = "disabled";
+						reg = <0x03>;
+						phandle = <0x178>;
+					};
+
+					port@1 {
+						status = "disabled";
+						reg = <0x01>;
+						phandle = <0x176>;
+					};
+
+					port@4 {
+						status = "disabled";
+						reg = <0x04>;
+						phandle = <0x179>;
+					};
+
+					port@2 {
+						status = "disabled";
+						reg = <0x02>;
+						phandle = <0x177>;
+					};
+				};
+			};
+		};
+
+		spi@20110000 {
+			power-domains = <0x04 0x8e 0x01>;
+			#address-cells = <0x01>;
+			interrupts = <0x00 0xad 0x04>;
+			clocks = <0x03 0x8e 0x00>;
+			#size-cells = <0x00>;
+			compatible = "ti,am654-mcspi\0ti,omap4-mcspi";
+			status = "disabled";
+			reg = <0x00 0x20110000 0x00 0x400>;
+			phandle = <0x146>;
+		};
+
+		mailbox@29030000 {
+			interrupts = <0x00 0x6d 0x04>;
+			ti,mbox-num-users = <0x04>;
+			#mbox-cells = <0x01>;
+			ti,mbox-num-fifos = <0x10>;
+			compatible = "ti,am64-mailbox";
+			status = "okay";
+			reg = <0x00 0x29030000 0x00 0x200>;
+			phandle = <0x4b>;
+
+			mbox-c7x-1 {
+				ti,mbox-rx = <0x02 0x00 0x00>;
+				phandle = <0x53>;
+				ti,mbox-tx = <0x03 0x00 0x00>;
+			};
+
+			mbox-main-r5-0 {
+				ti,mbox-rx = <0x00 0x00 0x00>;
+				phandle = <0x4c>;
+				ti,mbox-tx = <0x01 0x00 0x00>;
+			};
+		};
+
+		ticsi2rx@30162000 {
+			power-domains = <0x04 0xf9 0x01>;
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			dma-names = "rx0\0rx1";
+			compatible = "ti,j721e-csi2rx";
+			ranges;
+			status = "disabled";
+			reg = <0x00 0x30162000 0x00 0x1000>;
+			phandle = <0x181>;
+			dmas = <0x1b 0x00 0x5300 0x00 0x1b 0x00 0x5301 0x00 0x1b 0x00 0x5302 0x00 0x1b 0x00 0x5303 0x00>;
+
+			csi-bridge@30161000 {
+				power-domains = <0x04 0xf9 0x01>;
+				phy-names = "dphy";
+				clock-names = "sys_clk\0p_clk\0pixel_if0_clk\0pixel_if1_clk\0pixel_if2_clk\0pixel_if3_clk";
+				clocks = <0x03 0xf9 0x00 0x03 0xf9 0x03 0x03 0xf9 0x00 0x03 0xf9 0x00 0x03 0xf9 0x04 0x03 0xf9 0x04>;
+				compatible = "cdns,csi2rx";
+				phys = <0x4a>;
+				reg = <0x00 0x30161000 0x00 0x1000>;
+				phandle = <0x182>;
+
+				ports {
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+
+					port@0 {
+						status = "disabled";
+						reg = <0x00>;
+						phandle = <0x183>;
+					};
+
+					port@3 {
+						status = "disabled";
+						reg = <0x03>;
+						phandle = <0x186>;
+					};
+
+					port@1 {
+						status = "disabled";
+						reg = <0x01>;
+						phandle = <0x184>;
+					};
+
+					port@4 {
+						status = "disabled";
+						reg = <0x04>;
+						phandle = <0x187>;
+					};
+
+					port@2 {
+						status = "disabled";
+						reg = <0x02>;
+						phandle = <0x185>;
+					};
+				};
+			};
+		};
+
+		pwm@23100000 {
+			power-domains = <0x04 0x33 0x01>;
+			clock-names = "fck";
+			clocks = <0x03 0x33 0x00>;
+			#pwm-cells = <0x03>;
+			compatible = "ti,am3352-ecap";
+			status = "okay";
+			reg = <0x00 0x23100000 0x00 0x100>;
+			phandle = <0x155>;
+		};
+
+		mmc@fa00000 {
+			power-domains = <0x04 0x3a 0x01>;
+			ti,otap-del-sel-legacy = <0x00>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x35>;
+			clock-names = "clk_ahb\0clk_xin";
+			vqmmc-supply = <0x34>;
+			bus-width = <0x04>;
+			ti,otap-del-sel-sd-hs = <0x00>;
+			bootph-all;
+			ti,fails-without-test-cd;
+			interrupts = <0x00 0x53 0x04>;
+			ti,otap-del-sel-sdr104 = <0x06>;
+			ti,itap-del-sel-sd-hs = <0x00>;
+			clocks = <0x03 0x3a 0x05 0x03 0x3a 0x06>;
+			vmmc-supply = <0x33>;
+			ti,clkbuf-sel = <0x07>;
+			ti,otap-del-sel-sdr50 = <0x0c>;
+			ti,otap-del-sel-sdr12 = <0x0f>;
+			cd-debounce-delay-ms = <0x64>;
+			ti,itap-del-sel-sdr12 = <0x00>;
+			ti,otap-del-sel-ddr50 = <0x09>;
+			compatible = "ti,am62-sdhci";
+			status = "okay";
+			disable-wp;
+			reg = <0x00 0xfa00000 0x00 0x1000 0x00 0xfa08000 0x00 0x400>;
+			phandle = <0x149>;
+			ti,otap-del-sel-sdr25 = <0x0f>;
+			cd-gpios = <0x36 0x30 0x01>;
+			ti,itap-del-sel-sdr25 = <0x00>;
+			ti,itap-del-sel-legacy = <0x00>;
+		};
+
+		i2c@20000000 {
+			power-domains = <0x04 0x66 0x01>;
+			symlink = "hat/dsi0_csi1_i2c";
+			pinctrl-names = "default";
+			#address-cells = <0x01>;
+			pinctrl-0 = <0x26>;
+			clock-names = "fck";
+			bootph-all;
+			interrupts = <0x00 0xa1 0x04>;
+			clocks = <0x03 0x66 0x02>;
+			#size-cells = <0x00>;
+			clock-frequency = <0x61a80>;
+			compatible = "ti,am64-i2c\0ti,omap4-i2c";
+			status = "okay";
+			reg = <0x00 0x20000000 0x00 0x100>;
+			phandle = <0x140>;
+		};
+
+		audio-controller@2b10000 {
+			power-domains = <0x04 0xbf 0x01>;
+			pinctrl-names = "default";
+			tx-num-evt = <0x20>;
+			op-mode = <0x00>;
+			pinctrl-0 = <0x42>;
+			auxclk-fs-ratio = <0x881>;
+			clock-names = "fck";
+			reg-names = "mpu\0dat";
+			assigned-clocks = <0x03 0xbf 0x00>;
+			assigned-clock-parents = <0x03 0xbf 0x02>;
+			interrupts = <0x00 0xee 0x04 0x00 0xed 0x04>;
+			clocks = <0x03 0xbf 0x00>;
+			serial-dir = <0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			dma-names = "tx\0rx";
+			#sound-dai-cells = <0x00>;
+			compatible = "ti,am33xx-mcasp-audio";
+			status = "okay";
+			interrupt-names = "tx\0rx";
+			rx-num-evt = <0x20>;
+			reg = <0x00 0x2b10000 0x00 0x2000 0x00 0x2b18000 0x00 0x400>;
+			phandle = <0xbe>;
+			dmas = <0x18 0x00 0xc501 0x00 0x18 0x00 0x4501 0x00>;
+			tdm-slots = <0x02>;
+		};
+
+		dwc3-usb@f900000 {
+			power-domains = <0x04 0xb2 0x01>;
+			ti,vbus-divider;
+			#address-cells = <0x02>;
+			ti,syscon-phy-pll-refclk = <0x3b 0x4008>;
+			clock-names = "ref";
+			clocks = <0x03 0xa1 0x03>;
+			#size-cells = <0x02>;
+			compatible = "ti,am62-usb";
+			ranges;
+			status = "okay";
+			reg = <0x00 0xf900000 0x00 0x800 0x00 0xf908000 0x00 0x400>;
+			phandle = <0x14c>;
+
+			usb@31000000 {
+				usb-role-switch;
+				interrupts = <0x00 0xbc 0x04 0x00 0xbc 0x04>;
+				compatible = "snps,dwc3";
+				interrupt-names = "host\0peripheral";
+				reg = <0x00 0x31000000 0x00 0x50000>;
+				phandle = <0x14d>;
+				dr_mode = "otg";
+				maximum-speed = "high-speed";
+			};
+		};
+
+		pinctrl@f4000 {
+			#pinctrl-cells = <0x01>;
+			bootph-all;
+			pinctrl-single,register-width = <0x20>;
+			compatible = "ti,am6-padconf";
+			#interrupt-cells = <0x01>;
+			reg = <0x00 0xf4000 0x00 0x2ac>;
+			phandle = <0x32>;
+			pinctrl-single,gpio-range = <0x22 0x00 0x20 0x50007 0x22 0x21 0x37 0x50007 0x22 0x65 0x19 0x50007 0x22 0x89 0x05 0x50007 0x22 0x8f 0x03 0x50007 0x22 0x95 0x02 0x50007>;
+			pinctrl-single,function-mask = <0xffffffff>;
+			interrupt-controller;
+
+			main-gpio0-ioexp-intr-default-pins {
+				pinctrl-single,pins = <0x110 0x50007>;
+				phandle = <0x12b>;
+			};
+
+			hat-07-gpio-pins {
+				pinctrl-single,pins = <0x9c 0x50007>;
+				phandle = <0x6e>;
+			};
+
+			led-default-pins {
+				pinctrl-single,pins = <0x2c 0x10007 0x30 0x10007>;
+				phandle = <0xbb>;
+			};
+
+			hat-10-pwm-pins {
+				pinctrl-single,pins = <0x1ac 0x10006>;
+				phandle = <0x103>;
+			};
+
+			hat-11-gpio-pins {
+				pinctrl-single,pins = <0x198 0x50007>;
+				phandle = <0x79>;
+			};
+
+			hat-11-uart6-txd-pins {
+				pinctrl-single,pins = <0x198 0x10003>;
+				phandle = <0x107>;
+			};
+
+			hat-10-uart1-rxd-pins {
+				pinctrl-single,pins = <0x1ac 0x50002>;
+				phandle = <0x75>;
+			};
+
+			hat-31-pwm-pins {
+				pinctrl-single,pins = <0x1bc 0x10002>;
+				phandle = <0x114>;
+			};
+
+			hat-40-pwm-ecap-pins {
+				pinctrl-single,pins = <0x19c 0x10002>;
+				phandle = <0x126>;
+			};
+
+			hat-38-gpio-pu-pins {
+				pinctrl-single,pins = <0x1a0 0x60007>;
+				phandle = <0xb3>;
+			};
+
+			hat-11-pwm-ecap-pins {
+				pinctrl-single,pins = <0x198 0x10005>;
+				phandle = <0x108>;
+			};
+
+			hat-40-spi-pins {
+				pinctrl-single,pins = <0x19c 0x50001>;
+				phandle = <0x125>;
+			};
+
+			ospi0-default-pins {
+				pinctrl-single,pins = <0x00 0x10000 0x2c 0x10000 0x0c 0x50000 0x10 0x50000 0x14 0x50000 0x18 0x50000 0x1c 0x50000 0x20 0x50000 0x24 0x50000 0x28 0x50000 0x08 0x50000>;
+				bootph-all;
+				phandle = <0x12a>;
+			};
+
+			hat-11-spi-pins {
+				pinctrl-single,pins = <0x198 0x50001>;
+				phandle = <0x106>;
+			};
+
+			hat-13-gpio-pd-pins {
+				pinctrl-single,pins = <0x88 0x40007>;
+				phandle = <0x81>;
+			};
+
+			hat-35-gpio-pu-pins {
+				pinctrl-single,pins = <0x1a8 0x60007>;
+				phandle = <0xaa>;
+			};
+
+			hat-32-pwm-ecap-pins {
+				pinctrl-single,pins = <0x1b8 0x10003>;
+				phandle = <0x116>;
+			};
+
+			wifi-en-default-pins {
+				pinctrl-single,pins = <0x10 0x10007>;
+				phandle = <0xb8>;
+			};
+
+			csi1-gpio-default-pins {
+				pinctrl-single,pins = <0x1d8 0x10007>;
+				phandle = <0x12d>;
+			};
+
+			hat-13-audio-pins {
+				pinctrl-single,pins = <0x88 0x50002>;
+				phandle = <0x10e>;
+			};
+
+			hat-38-audio-pins {
+				pinctrl-single,pins = <0x1a0 0x50000>;
+				phandle = <0x121>;
+			};
+
+			hat-10-gpio-pd-pins {
+				pinctrl-single,pins = <0x1ac 0x40007>;
+				phandle = <0x78>;
+			};
+
+			wifi-wlirq-default-pins {
+				pinctrl-single,pins = <0x14 0x50007>;
+				phandle = <0x39>;
+			};
+
+			hat-32-gpio-pu-pins {
+				pinctrl-single,pins = <0x1b8 0x60007>;
+				phandle = <0xa4>;
+			};
+
+			main-touchscreen-default-pins {
+				pinctrl-single,pins = <0x38 0x50007>;
+				phandle = <0x12f>;
+			};
+
+			hat-08-spi-pins {
+				pinctrl-single,pins = <0x1b0 0x50001>;
+				phandle = <0xfe>;
+			};
+
+			hat-22-audio-pins {
+				pinctrl-single,pins = <0xac 0x50003>;
+				phandle = <0x112>;
+			};
+
+			hat-37-gpio-pd-pins {
+				pinctrl-single,pins = <0x94 0x40007>;
+				phandle = <0xb1>;
+			};
+
+			hat-22-gpio-pd-pins {
+				pinctrl-single,pins = <0xac 0x40007>;
+				phandle = <0x93>;
+			};
+
+			hat-08-gpio-pd-pins {
+				pinctrl-single,pins = <0x1b0 0x40007>;
+				phandle = <0x74>;
+			};
+
+			hat-40-pwm-pins {
+				pinctrl-single,pins = <0x19c 0x10006>;
+				phandle = <0x127>;
+			};
+
+			main-mcasp1-default-pins {
+				pinctrl-single,pins = <0x90 0x50002 0x98 0x50002 0x8c 0x50002>;
+				phandle = <0x42>;
+			};
+
+			hat-15-gpio-pu-pins {
+				pinctrl-single,pins = <0xa8 0x60007>;
+				phandle = <0x83>;
+			};
+
+			hat-32-gpio-pins {
+				pinctrl-single,pins = <0x1b8 0x50007>;
+				phandle = <0xa3>;
+			};
+
+			hat-37-gpio-pins {
+				pinctrl-single,pins = <0x94 0x50007>;
+				phandle = <0xaf>;
+			};
+
+			hat-08-eqep-pins {
+				pinctrl-single,pins = <0x1b0 0x50008>;
+				phandle = <0x100>;
+			};
+
+			hat-12-eqep-pins {
+				pinctrl-single,pins = <0x1a4 0x50008>;
+				phandle = <0x10d>;
+			};
+
+			hat-32-pwm-pins {
+				pinctrl-single,pins = <0x1b8 0x10002>;
+				phandle = <0x115>;
+			};
+
+			gpio-range {
+				#pinctrl-single,gpio-range-cells = <0x03>;
+				phandle = <0x22>;
+			};
+
+			hat-35-eqep-pins {
+				pinctrl-single,pins = <0x1a8 0x50008>;
+				phandle = <0x11a>;
+			};
+
+			pmic-irq-default-pins {
+				pinctrl-single,pins = <0x1f4 0x60000>;
+				phandle = <0x13>;
+			};
+
+			main-uart6-default-pins {
+				pinctrl-single,pins = <0x28 0x50003 0x24 0x10003 0x1c 0x50003 0x20 0x10003>;
+				phandle = <0x24>;
+			};
+
+			hat-12-gpio-pu-pins {
+				pinctrl-single,pins = <0x1a4 0x60007>;
+				phandle = <0x7d>;
+			};
+
+			hat-12-spi-pins {
+				pinctrl-single,pins = <0x1a4 0x50001>;
+				phandle = <0x10b>;
+			};
+
+			main-usb1-default-pins {
+				pinctrl-single,pins = <0x258 0x50000>;
+				phandle = <0x61>;
+			};
+
+			hat-11-audio-pins {
+				pinctrl-single,pins = <0x198 0x50000>;
+				phandle = <0x105>;
+			};
+
+			hat-36-audio-pins {
+				pinctrl-single,pins = <0x194 0x50000>;
+				phandle = <0x11b>;
+			};
+
+			vdd-sd-dv-default-pins {
+				pinctrl-single,pins = <0x244 0x10007>;
+				bootph-all;
+				phandle = <0xba>;
+			};
+
+			hat-31-gpio-pd-pins {
+				pinctrl-single,pins = <0x1bc 0x40007>;
+				phandle = <0xa2>;
+			};
+
+			main-i2c0-default-pins {
+				pinctrl-single,pins = <0x1e0 0x60000 0x1e4 0x60000>;
+				bootph-all;
+				phandle = <0x26>;
+			};
+
+			hat-40-audio-pins {
+				pinctrl-single,pins = <0x19c 0x50000>;
+				phandle = <0x124>;
+			};
+
+			hat-08-pwm-pins {
+				pinctrl-single,pins = <0x1b0 0x10006>;
+				phandle = <0xff>;
+			};
+
+			hat-29-pwm-pins {
+				pinctrl-single,pins = <0x1b4 0x10002>;
+				phandle = <0x113>;
+			};
+
+			hat-29-gpio-pd-pins {
+				pinctrl-single,pins = <0x1b4 0x40007>;
+				phandle = <0x9f>;
+			};
+
+			main-uart0-default-pins {
+				pinctrl-single,pins = <0x1c8 0x50000 0x1cc 0x10000>;
+				bootph-all;
+				phandle = <0x23>;
+			};
+
+			hat-36-gpio-pu-pins {
+				pinctrl-single,pins = <0x194 0x60007>;
+				phandle = <0xad>;
+			};
+
+			hat-08-gpio-pins {
+				pinctrl-single,pins = <0x1b0 0x50007>;
+				phandle = <0x72>;
+			};
+
+			hat-07-gpio-pu-pins {
+				pinctrl-single,pins = <0x9c 0x60007>;
+				phandle = <0x6f>;
+			};
+
+			hat-12-gpio-pins {
+				pinctrl-single,pins = <0x1a4 0x50007>;
+				phandle = <0x7c>;
+			};
+
+			hat-35-gpio-pins {
+				pinctrl-single,pins = <0x1a8 0x50007>;
+				phandle = <0xa9>;
+			};
+
+			hat-10-eqep-pins {
+				pinctrl-single,pins = <0x1ac 0x50008>;
+				phandle = <0x104>;
+			};
+
+			hat-40-gpio-pd-pins {
+				pinctrl-single,pins = <0x19c 0x40007>;
+				phandle = <0xb7>;
+			};
+
+			hat-11-gpio-pd-pins {
+				pinctrl-single,pins = <0x198 0x40007>;
+				phandle = <0x7b>;
+			};
+
+			hat-38-eqep-pins {
+				pinctrl-single,pins = <0x1a0 0x50008>;
+				phandle = <0x123>;
+			};
+
+			hat-33-pwm-pins {
+				pinctrl-single,pins = <0x1c0 0x10002>;
+				phandle = <0x117>;
+			};
+
+			hat-33-gpio-pu-pins {
+				pinctrl-single,pins = <0x1c0 0x60007>;
+				phandle = <0xa7>;
+			};
+
+			hat-12-pwm-ecap-pins {
+				pinctrl-single,pins = <0x1a4 0x10002>;
+				phandle = <0x10c>;
+			};
+
+			hat-38-gpio-pd-pins {
+				pinctrl-single,pins = <0x1a0 0x40007>;
+				phandle = <0xb4>;
+			};
+
+			hat-38-pwm-pins {
+				pinctrl-single,pins = <0x1a0 0x10006>;
+				phandle = <0x122>;
+			};
+
+			hat-35-gpio-pd-pins {
+				pinctrl-single,pins = <0x1a8 0x40007>;
+				phandle = <0xab>;
+			};
+
+			hat-22-i2c-pins {
+				pinctrl-single,pins = <0xac 0x60001>;
+				phandle = <0x111>;
+			};
+
+			hat-13-gpio-pu-pins {
+				pinctrl-single,pins = <0x88 0x60007>;
+				phandle = <0x80>;
+			};
+
+			main-backlight-default-pins {
+				pinctrl-single,pins = <0x1f0 0x10008>;
+				phandle = <0x12e>;
+			};
+
+			hat-10-gpio-pins {
+				pinctrl-single,pins = <0x1ac 0x50007>;
+				phandle = <0x76>;
+			};
+
+			usb-hub-default-pins {
+				pinctrl-single,pins = <0x84 0x10007>;
+				phandle = <0x63>;
+			};
+
+			hat-15-gpio-pins {
+				pinctrl-single,pins = <0xa8 0x50007>;
+				phandle = <0x82>;
+			};
+
+			hat-29-gpio-pins {
+				pinctrl-single,pins = <0x1b4 0x50007>;
+				phandle = <0x9d>;
+			};
+
+			hat-33-gpio-pins {
+				pinctrl-single,pins = <0x1c0 0x50007>;
+				phandle = <0xa6>;
+			};
+
+			hat-38-gpio-pins {
+				pinctrl-single,pins = <0x1a0 0x50007>;
+				phandle = <0xb2>;
+			};
+
+			hat-32-gpio-pd-pins {
+				pinctrl-single,pins = <0x1b8 0x40007>;
+				phandle = <0xa5>;
+			};
+
+			main-i2c1-default-pins {
+				pinctrl-single,pins = <0x1e8 0x60000 0x1ec 0x60000>;
+				bootph-all;
+				phandle = <0x27>;
+			};
+
+			main-dpi-default-pins {
+				pinctrl-single,pins = <0x100 0x10000 0xf8 0x10000 0x104 0x10000 0xfc 0x10000 0xb8 0x10000 0xbc 0x10000 0xc0 0x10000 0xc4 0x10000 0xc8 0x10000 0xcc 0x10000 0xd0 0x10000 0xd4 0x10000 0xd8 0x10000 0xdc 0x10000 0xe0 0x10000 0xe4 0x10000 0xe8 0x10000 0xec 0x10000 0xf0 0x10000 0xf4 0x10000 0x5c 0x10001 0x60 0x10001 0x64 0x10001 0x68 0x10001 0x6c 0x10001 0x70 0x10001 0x74 0x10001 0x78 0x10001>;
+				phandle = <0x45>;
+			};
+
+			hat-10-gpio-pu-pins {
+				pinctrl-single,pins = <0x1ac 0x60007>;
+				phandle = <0x77>;
+			};
+
+			hat-36-eqep-pins {
+				pinctrl-single,pins = <0x194 0x50008>;
+				phandle = <0x11f>;
+			};
+
+			hat-36-uart6-rxd-pins {
+				pinctrl-single,pins = <0x194 0x50003>;
+				phandle = <0x11d>;
+			};
+
+			hat-40-eqep-pins {
+				pinctrl-single,pins = <0x19c 0x50008>;
+				phandle = <0x128>;
+			};
+
+			hat-08-audio-pins {
+				pinctrl-single,pins = <0x1b0 0x50000>;
+				phandle = <0xfd>;
+			};
+
+			vdd-3v3-sd-default-pins {
+				pinctrl-single,pins = <0x254 0x10007>;
+				phandle = <0xb9>;
+			};
+
+			hat-08-uart1-txd-pins {
+				pinctrl-single,pins = <0x1b0 0x10002>;
+				phandle = <0x71>;
+			};
+
+			hat-15-gpio-pd-pins {
+				pinctrl-single,pins = <0xa8 0x40007>;
+				phandle = <0x84>;
+			};
+
+			pwm-fan-pins {
+				pinctrl-single,pins = <0x124 0x10004 0x1d0 0x50007>;
+				phandle = <0xc0>;
+			};
+
+			main-uart1-default-pins {
+				pinctrl-single,pins = <0x1ac 0x50002 0x1b0 0x10002>;
+				bootph-all;
+				phandle = <0x129>;
+			};
+
+			hat-12-audio-pins {
+				pinctrl-single,pins = <0x1a4 0x50000>;
+				phandle = <0x10a>;
+			};
+
+			hat-37-audio-pins {
+				pinctrl-single,pins = <0x94 0x50003>;
+				phandle = <0x120>;
+			};
+
+			hat-37-gpio-pu-pins {
+				pinctrl-single,pins = <0x94 0x60007>;
+				phandle = <0xb0>;
+			};
+
+			hat-22-gpio-pu-pins {
+				pinctrl-single,pins = <0xac 0x60007>;
+				phandle = <0x92>;
+			};
+
+			hat-08-gpio-pu-pins {
+				pinctrl-single,pins = <0x1b0 0x60007>;
+				phandle = <0x73>;
+			};
+
+			hat-35-spi-pins {
+				pinctrl-single,pins = <0x1a8 0x50001>;
+				phandle = <0x119>;
+			};
+
+			hat-12-gpio-pd-pins {
+				pinctrl-single,pins = <0x1a4 0x40007>;
+				phandle = <0x7e>;
+			};
+
+			rgmii1-default-pins {
+				pinctrl-single,pins = <0x14c 0x50000 0x150 0x50000 0x154 0x50000 0x158 0x50000 0x148 0x50000 0x144 0x50000 0x134 0x10000 0x138 0x10000 0x13c 0x10000 0x140 0x10000 0x130 0x10000 0x12c 0x10000>;
+				phandle = <0x3c>;
+			};
+
+			hat-13-gpio-pins {
+				pinctrl-single,pins = <0x88 0x50007>;
+				phandle = <0x7f>;
+			};
+
+			mdio-default-pins {
+				pinctrl-single,pins = <0x160 0x10000 0x15c 0x50000>;
+				phandle = <0x40>;
+			};
+
+			hat-22-gpio-pins {
+				pinctrl-single,pins = <0xac 0x50007>;
+				phandle = <0x91>;
+			};
+
+			hat-31-gpio-pins {
+				pinctrl-single,pins = <0x1bc 0x50007>;
+				phandle = <0xa0>;
+			};
+
+			hat-36-gpio-pins {
+				pinctrl-single,pins = <0x194 0x50007>;
+				phandle = <0xac>;
+			};
+
+			hat-40-gpio-pins {
+				pinctrl-single,pins = <0x19c 0x50007>;
+				phandle = <0xb5>;
+			};
+
+			mipi-switch-default-pins {
+				pinctrl-single,pins = <0x04 0x10007 0x08 0x10007>;
+				phandle = <0xc2>;
+			};
+
+			hat-11-eqep-pins {
+				pinctrl-single,pins = <0x198 0x50008>;
+				phandle = <0x109>;
+			};
+
+			hat-15-i2c-pins {
+				pinctrl-single,pins = <0xa8 0x60001>;
+				phandle = <0x10f>;
+			};
+
+			hat-36-pwm-ecap-pins {
+				pinctrl-single,pins = <0x194 0x10005>;
+				phandle = <0x11e>;
+			};
+
+			hat-31-gpio-pu-pins {
+				pinctrl-single,pins = <0x1bc 0x60007>;
+				phandle = <0xa1>;
+			};
+
+			hat-10-spi-pins {
+				pinctrl-single,pins = <0x1ac 0x50001>;
+				phandle = <0x102>;
+			};
+
+			hat-07-uart6-rxd-pins {
+				pinctrl-single,pins = <0x9c 0x50003>;
+				phandle = <0xfc>;
+			};
+
+			hat-36-gpio-pd-pins {
+				pinctrl-single,pins = <0x194 0x40007>;
+				phandle = <0xae>;
+			};
+
+			hat-07-gpio-pd-pins {
+				pinctrl-single,pins = <0x9c 0x40007>;
+				phandle = <0x70>;
+			};
+
+			hat-10-audio-pins {
+				pinctrl-single,pins = <0x1ac 0x50000>;
+				phandle = <0x101>;
+			};
+
+			hat-35-audio-pins {
+				pinctrl-single,pins = <0x1a8 0x50000>;
+				phandle = <0x118>;
+			};
+
+			main-mmc1-default-pins {
+				pinctrl-single,pins = <0x23c 0x50000 0x234 0x10000 0x230 0x50000 0x22c 0x60000 0x228 0x60000 0x224 0x60000 0x240 0x50007>;
+				bootph-all;
+				phandle = <0x35>;
+			};
+
+			dss0-default-pins {
+				pinctrl-single,pins = <0x100 0x10000 0xf8 0x10000 0x104 0x10000 0xfc 0x10000 0xb8 0x10000 0xbc 0x10000 0xc0 0x10000 0xc4 0x10000 0xc8 0x10000 0xcc 0x10000 0xd0 0x10000 0xd4 0x10000 0xd8 0x10000 0xdc 0x10000 0xe0 0x10000 0xe4 0x10000 0xe8 0x10000 0xec 0x10000 0xf0 0x10000 0xf4 0x10000 0x5c 0x10001 0x60 0x10001 0x64 0x10001 0x68 0x10001 0x6c 0x10001 0x70 0x10001 0x74 0x10001 0x78 0x10001>;
+				phandle = <0x12c>;
+			};
+
+			hat-29-gpio-pu-pins {
+				pinctrl-single,pins = <0x1b4 0x60007>;
+				phandle = <0x9e>;
+			};
+
+			hat-15-audio-pins {
+				pinctrl-single,pins = <0xa8 0x50003>;
+				phandle = <0x110>;
+			};
+
+			hat-33-gpio-pd-pins {
+				pinctrl-single,pins = <0x1c0 0x40007>;
+				phandle = <0xa8>;
+			};
+
+			main-i2c2-default-pins {
+				pinctrl-single,pins = <0xb0 0x60001 0xb4 0x60001>;
+				phandle = <0x2e>;
+			};
+
+			hat-36-spi-pins {
+				pinctrl-single,pins = <0x194 0x50001>;
+				phandle = <0x11c>;
+			};
+
+			wifi-default-pins {
+				pinctrl-single,pins = <0x120 0x50000 0x118 0x10000 0x11c 0x50000 0x114 0x50000 0x110 0x60000 0x10c 0x60000 0x108 0x60000>;
+				phandle = <0x37>;
+			};
+
+			hat-40-gpio-pu-pins {
+				pinctrl-single,pins = <0x19c 0x60007>;
+				phandle = <0xb6>;
+			};
+
+			hat-11-gpio-pu-pins {
+				pinctrl-single,pins = <0x198 0x60007>;
+				phandle = <0x7a>;
+			};
+		};
+
+		serial@2800000 {
+			power-domains = <0x04 0x92 0x01>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x23>;
+			clock-names = "fclk";
+			bootph-all;
+			interrupts = <0x00 0xb2 0x04>;
+			clocks = <0x03 0x92 0x00>;
+			compatible = "ti,am64-uart\0ti,am654-uart";
+			status = "okay";
+			reg = <0x00 0x2800000 0x00 0x100>;
+			phandle = <0x139>;
+		};
+
+		serial@2840000 {
+			power-domains = <0x04 0x9b 0x01>;
+			clock-names = "fclk";
+			interrupts = <0x00 0xb6 0x04>;
+			clocks = <0x03 0x9b 0x00>;
+			compatible = "ti,am64-uart\0ti,am654-uart";
+			status = "disabled";
+			reg = <0x00 0x2840000 0x00 0x100>;
+			phandle = <0x13d>;
+		};
+
+		counter@23200000 {
+			power-domains = <0x04 0x3b 0x01>;
+			clock-names = "fck";
+			interrupts = <0x00 0x74 0x01>;
+			clocks = <0x03 0x3b 0x00>;
+			compatible = "ti,am3352-eqep";
+			status = "disabled";
+			reg = <0x00 0x23200000 0x00 0x100>;
+			phandle = <0x158>;
+		};
+
+		video-codec@30210000 {
+			power-domains = <0x04 0xcc 0x01>;
+			sram-size = <0xf800>;
+			clock-names = "vcodec";
+			interrupts = <0x00 0xe1 0x04>;
+			clocks = <0x03 0xcc 0x02>;
+			sram = <0x2f>;
+			compatible = "cnm,cm521c-vpu";
+			reg = <0x00 0x30210000 0x00 0x10000>;
+			phandle = <0x144>;
+			operating-points-v2 = <0x30>;
+
+			opp-table {
+				compatible = "operating-points-v2";
+				phandle = <0x30>;
+
+				opp-100000000 {
+					opp-hz = <0x00 0x5f5e100>;
+				};
+
+				opp-20000000 {
+					opp-hz = <0x00 0x1312d00>;
+				};
+
+				opp-500000000 {
+					opp-hz = <0x00 0x1dcd6500>;
+				};
+
+				opp-200000000 {
+					opp-hz = <0x00 0xbebc200>;
+				};
+
+				opp-400000000 {
+					opp-hz = <0x00 0x17d78400>;
+				};
+			};
+		};
+
+		pwm@23000000 {
+			power-domains = <0x04 0x56 0x01>;
+			clock-names = "tbclk\0fck";
+			clocks = <0x41 0x00 0x03 0x56 0x00>;
+			#pwm-cells = <0x03>;
+			compatible = "ti,am64-epwm\0ti,am3352-ehrpwm";
+			status = "okay";
+			reg = <0x00 0x23000000 0x00 0x100>;
+			phandle = <0x162>;
+		};
+
+		bus@4e000000 {
+			dma-ranges;
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			compatible = "simple-bus";
+			ranges = <0x00 0x4e000000 0x00 0x4e000000 0x00 0x408000>;
+			ti,sci-dev-id = <0xc6>;
+			phandle = <0xf9>;
+
+			interrupt-controller@4e400000 {
+				power-domains = <0x04 0xb6 0x01>;
+				ti,interrupt-ranges = <0x00 0xed 0x08>;
+				ti,sci = <0x06>;
+				interrupt-parent = <0x01>;
+				msi-controller;
+				compatible = "ti,sci-inta";
+				#interrupt-cells = <0x00>;
+				reg = <0x00 0x4e400000 0x00 0x8000>;
+				ti,sci-dev-id = <0xc8>;
+				phandle = <0x1c>;
+				ti,unmapped-event-sources = <0x1b>;
+				interrupt-controller;
+			};
+
+			dma-controller@4e230000 {
+				power-domains = <0x04 0xb6 0x01>;
+				ti,sci-rm-range-rchan = <0x21>;
+				ti,sci = <0x06>;
+				reg-names = "gcfg\0rchanrt\0tchanrt\0ringrt";
+				compatible = "ti,j722s-dmss-bcdma-csi";
+				ti,sci-rm-range-tchan = <0x22>;
+				reg = <0x00 0x4e230000 0x00 0x100 0x00 0x4e180000 0x00 0x20000 0x00 0x4e300000 0x00 0x10000 0x00 0x4e100000 0x00 0x80000>;
+				ti,sci-dev-id = <0xc7>;
+				phandle = <0x1b>;
+				msi-parent = <0x1c>;
+				#dma-cells = <0x03>;
+			};
+		};
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x00 0x80000000 0x00 0x80000000 0x08 0x80000000 0x00 0x80000000>;
+		bootph-pre-ram;
+	};
+
+	hat-26-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x9c>;
+		gpio-line-names = "GPIO7";
+		beagle-gpio-pi = "GPIO7";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x09 0x00>;
+	};
+
+	hat-18-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x89>;
+		gpio-line-names = "GPIO24";
+		beagle-gpio-pi = "GPIO24";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x0a 0x00>;
+	};
+
+	hat-24-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x97>;
+		gpio-line-names = "GPIO8";
+		beagle-gpio-pi = "GPIO8";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x00 0x00>;
+	};
+
+	timer-cl0-cpu0 {
+		interrupts = <0x01 0x0d 0x08 0x01 0x0e 0x08 0x01 0x0b 0x08 0x01 0x0a 0x08>;
+		compatible = "arm,armv8-timer";
+		phandle = <0xc5>;
+	};
+
+	spi {
+		pinctrl-names = "default";
+		#address-cells = <0x01>;
+		pinctrl-0 = <0xc3>;
+		num-chipselects = <0x02>;
+		#size-cells = <0x00>;
+		sck-gpios = <0x2b 0x02 0x00>;
+		compatible = "spi-gpio";
+		mosi-gpios = <0x2b 0x03 0x00>;
+		status = "disabled";
+		phandle = <0x1a2>;
+		miso-gpios = <0x2b 0x04 0x00>;
+		cs-gpios = <0x2b 0x00 0x00 0x2b 0x09 0x00>;
+	};
+
+	hat-12-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x7c>;
+		gpio-line-names = "GPIO18";
+		beagle-gpio-pi = "GPIO18";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0b 0x00>;
+	};
+
+	hat-11-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x7a>;
+		gpio-line-names = "GPIO17";
+		beagle-gpio-pi = "GPIO17";
+		compatible = "gpio-single";
+		gpios = <0x36 0x08 0x00>;
+	};
+
+	hat-40-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xb7>;
+		gpio-line-names = "GPIO21";
+		beagle-gpio-pi = "GPIO21";
+		compatible = "gpio-single";
+		gpios = <0x36 0x09 0x00>;
+	};
+
+	hat-32-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa4>;
+		gpio-line-names = "GPIO12";
+		beagle-gpio-pi = "GPIO12";
+		compatible = "gpio-single";
+		gpios = <0x36 0x10 0x00>;
+	};
+
+	opp-table {
+		syscon = <0x3b>;
+		opp-shared;
+		compatible = "operating-points-v2-ti-cpu";
+		phandle = <0x60>;
+
+		opp-1250000000 {
+			opp-hz = <0x00 0x4a817c80>;
+			opp-supported-hw = <0x01 0x04>;
+			opp-suspend;
+			clock-latency-ns = <0x5b8d80>;
+		};
+
+		opp-200000000 {
+			opp-hz = <0x00 0xbebc200>;
+			opp-supported-hw = <0x01 0x07>;
+			clock-latency-ns = <0x5b8d80>;
+		};
+
+		opp-400000000 {
+			opp-hz = <0x00 0x17d78400>;
+			opp-supported-hw = <0x01 0x07>;
+			clock-latency-ns = <0x5b8d80>;
+		};
+
+		opp-600000000 {
+			opp-hz = <0x00 0x23c34600>;
+			opp-supported-hw = <0x01 0x07>;
+			clock-latency-ns = <0x5b8d80>;
+		};
+
+		opp-1000000000 {
+			opp-hz = <0x00 0x3b9aca00>;
+			opp-supported-hw = <0x01 0x06>;
+			clock-latency-ns = <0x5b8d80>;
+		};
+
+		opp-800000000 {
+			opp-hz = <0x00 0x2faf0800>;
+			opp-supported-hw = <0x01 0x07>;
+			clock-latency-ns = <0x5b8d80>;
+		};
+	};
+
+	hat-13-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x81>;
+		gpio-line-names = "GPIO27";
+		beagle-gpio-pi = "GPIO27";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x21 0x00>;
+	};
+
+	hat-26-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x9b>;
+		gpio-line-names = "GPIO7";
+		beagle-gpio-pi = "GPIO7";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x09 0x00>;
+	};
+
+	hat-18-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x88>;
+		gpio-line-names = "GPIO24";
+		beagle-gpio-pi = "GPIO24";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x0a 0x00>;
+	};
+
+	regulator-3 {
+		regulator-max-microvolt = <0x1b7740>;
+		pinctrl-names = "default";
+		gpio = <0x3a 0x04 0x00>;
+		pinctrl-0 = <0xb8>;
+		regulator-off-in-suspend;
+		enable-active-high;
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-name = "wlan_en";
+		compatible = "regulator-fixed";
+		phandle = <0x25>;
+		vin-supply = <0x12>;
+	};
+
+	hat-35-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa9>;
+		gpio-line-names = "GPIO19";
+		beagle-gpio-pi = "GPIO19";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0c 0x00>;
+	};
+
+	hat-07-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x70>;
+		gpio-line-names = "GPIO4";
+		beagle-gpio-pi = "GPIO4";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x26 0x00>;
+	};
+
+	hat-40-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xb6>;
+		gpio-line-names = "GPIO21";
+		beagle-gpio-pi = "GPIO21";
+		compatible = "gpio-single";
+		gpios = <0x36 0x09 0x00>;
+	};
+
+	hat-23-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x94>;
+		gpio-line-names = "GPIO11";
+		beagle-gpio-pi = "GPIO11";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x02 0x00>;
+	};
+
+	hat-21-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x90>;
+		gpio-line-names = "GPIO9";
+		beagle-gpio-pi = "GPIO9";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x04 0x00>;
+	};
+
+	hat-13-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x80>;
+		gpio-line-names = "GPIO27";
+		beagle-gpio-pi = "GPIO27";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x21 0x00>;
+	};
+
+	hat-40-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xb5>;
+		gpio-line-names = "GPIO21";
+		beagle-gpio-pi = "GPIO21";
+		compatible = "gpio-single";
+		gpios = <0x36 0x09 0x00>;
+	};
+
+	hat-11-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x79>;
+		gpio-line-names = "GPIO17";
+		beagle-gpio-pi = "GPIO17";
+		compatible = "gpio-single";
+		gpios = <0x36 0x08 0x00>;
+	};
+
+	regulator-TLV71033 {
+		regulator-max-microvolt = <0x325aa0>;
+		pinctrl-names = "default";
+		regulator-boot-on;
+		pinctrl-0 = <0xba>;
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-name = "tlv71033";
+		compatible = "regulator-gpio";
+		states = <0x1b7740 0x00 0x325aa0 0x01>;
+		phandle = <0x34>;
+		vin-supply = <0x11>;
+		gpios = <0x36 0x31 0x00>;
+	};
+
+	regulator-1 {
+		regulator-max-microvolt = <0x4c4b40>;
+		regulator-boot-on;
+		bootph-all;
+		regulator-always-on;
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-name = "vsys_5v0";
+		compatible = "regulator-fixed";
+		phandle = <0x11>;
+	};
+
+	hat-15-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x84>;
+		gpio-line-names = "GPIO22";
+		beagle-gpio-pi = "GPIO22";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x29 0x00>;
+	};
+
+	hat-07-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x6f>;
+		gpio-line-names = "GPIO4";
+		beagle-gpio-pi = "GPIO4";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x26 0x00>;
+	};
+
+	hat-36-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xae>;
+		gpio-line-names = "GPIO16";
+		beagle-gpio-pi = "GPIO16";
+		compatible = "gpio-single";
+		gpios = <0x36 0x07 0x00>;
+	};
+
+	hat-29-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x9d>;
+		gpio-line-names = "GPIO5";
+		beagle-gpio-pi = "GPIO5";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0f 0x00>;
+	};
+
+	aliases {
+		i2c1 = "/bus@f0000/bus@4000000/i2c@4900000";
+		spi0 = "/spi";
+		mmc1 = "/bus@f0000/mmc@fa00000";
+		usb1 = "/cdns-usb@f920000/usb@31200000";
+		serial3 = "/bus@f0000/serial@2810000";
+		rtc0 = "/bus@f0000/bus@b00000/i2c@2b200000/rtc@68";
+		serial6 = "/bus@f0000/serial@2860000";
+		mmc2 = "/bus@f0000/mmc@fa20000";
+		usb0 = "/bus@f0000/dwc3-usb@f900000/usb@31000000";
+		serial2 = "/bus@f0000/serial@2800000";
+		serial0 = "/bus@f0000/bus@b00000/target-module@2b300050/serial@0";
+	};
+
+	wiz@f010000 {
+		power-domains = <0x04 0x118 0x01>;
+		#reset-cells = <0x01>;
+		#address-cells = <0x01>;
+		clock-names = "fck\0core_ref_clk\0ext_ref_clk";
+		assigned-clocks = <0x03 0x118 0x01>;
+		assigned-clock-parents = <0x03 0x118 0x05>;
+		clocks = <0x03 0x118 0x00 0x03 0x118 0x01 0x66>;
+		#size-cells = <0x01>;
+		#clock-cells = <0x01>;
+		num-lanes = <0x01>;
+		compatible = "ti,am64-wiz-10g";
+		ranges = <0xf010000 0x00 0xf010000 0x10000>;
+		phandle = <0x68>;
+
+		serdes@f010000 {
+			#address-cells = <0x01>;
+			clock-names = "refclk\0phy_en_refclk";
+			reg-names = "torrent_phy";
+			assigned-clocks = <0x68 0x00 0x68 0x01 0x68 0x02>;
+			assigned-clock-parents = <0x03 0x118 0x01 0x03 0x118 0x01 0x03 0x118 0x01>;
+			resets = <0x68 0x00>;
+			clocks = <0x68 0x00 0x68 0x10>;
+			#size-cells = <0x00>;
+			#clock-cells = <0x01>;
+			compatible = "ti,j721e-serdes-10g";
+			reg = <0xf010000 0x10000>;
+			phandle = <0x69>;
+			reset-names = "torrent_reset";
+
+			phy@0 {
+				resets = <0x68 0x01>;
+				#phy-cells = <0x00>;
+				cdns,phy-type = <0x02>;
+				reg = <0x00>;
+				phandle = <0x6d>;
+				cdns,num-lanes = <0x01>;
+			};
+		};
+	};
+
+	sound {
+		simple-audio-card,bitclock-master = <0xbd>;
+		simple-audio-card,name = "it66122 HDMI";
+		simple-audio-card,format = "i2s";
+		compatible = "simple-audio-card";
+		phandle = <0x1a0>;
+		simple-audio-card,frame-master = <0xbd>;
+
+		simple-audio-card,cpu {
+			system-clock-direction-out;
+			phandle = <0xbd>;
+			sound-dai = <0xbe>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <0xbf>;
+		};
+	};
+
+	firmware {
+
+		optee {
+			method = "smc";
+			compatible = "linaro,optee-tz";
+		};
+
+		psci {
+			method = "smc";
+			compatible = "arm,psci-1.0";
+			phandle = <0xc4>;
+		};
+	};
+
+	hat-21-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x8f>;
+		gpio-line-names = "GPIO9";
+		beagle-gpio-pi = "GPIO9";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x04 0x00>;
+	};
+
+	pcie@f102000 {
+		power-domains = <0x04 0x103 0x01>;
+		dma-ranges = <0x2000000 0x00 0x00 0x00 0x00 0x10000 0x00>;
+		pinctrl-names = "default";
+		cdns,no-bar-match-nbits = <0x40>;
+		#address-cells = <0x03>;
+		phy-names = "pcie-phy";
+		bus-range = <0x00 0xff>;
+		pinctrl-0 = <0x6c>;
+		clock-names = "fck\0pcie_refclk";
+		reg-names = "intd_cfg\0user_cfg\0reg\0cfg";
+		interrupts = <0x00 0x63 0x01>;
+		clocks = <0x03 0x103 0x00 0x69 0x00>;
+		interrupt-map = <0x00 0x00 0x00 0x01 0x6b 0x00 0x00 0x00 0x00 0x02 0x6b 0x00 0x00 0x00 0x00 0x03 0x6b 0x00 0x00 0x00 0x00 0x04 0x6b 0x00>;
+		#size-cells = <0x02>;
+		max-link-speed = <0x03>;
+		device_type = "pci";
+		interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+		reset-gpios = <0x2b 0x06 0x00>;
+		num-lanes = <0x01>;
+		compatible = "ti,j722s-pcie-host\0ti,j721e-pcie-host";
+		ranges = <0x1000000 0x00 0x68001000 0x00 0x68001000 0x00 0x10000 0x2000000 0x00 0x68011000 0x00 0x68011000 0x00 0x7fef000>;
+		msi-map = <0x00 0x6a 0x00 0x10000>;
+		#interrupt-cells = <0x01>;
+		ti,syscon-pcie-ctrl = <0x3b 0x4070>;
+		status = "okay";
+		vendor-id = <0x104c>;
+		interrupt-names = "link_state";
+		phys = <0x6d>;
+		enable-gpios = <0x2b 0x08 0x00>;
+		reg = <0x00 0xf102000 0x00 0x1000 0x00 0xf100000 0x00 0x400 0x00 0xd000000 0x00 0x800000 0x00 0x68000000 0x00 0x1000>;
+		phandle = <0x198>;
+		device-id = <0xb010>;
+
+		interrupt-controller {
+			interrupts = <0x00 0x5f 0x01>;
+			interrupt-parent = <0x01>;
+			#interrupt-cells = <0x01>;
+			phandle = <0x6b>;
+			interrupt-controller;
+		};
+	};
+
+	hat-23-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x96>;
+		gpio-line-names = "GPIO11";
+		beagle-gpio-pi = "GPIO11";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x02 0x00>;
+	};
+
+	hat-15-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x83>;
+		gpio-line-names = "GPIO22";
+		beagle-gpio-pi = "GPIO22";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x29 0x00>;
+	};
+
+	hat-36-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xad>;
+		gpio-line-names = "GPIO16";
+		beagle-gpio-pi = "GPIO16";
+		compatible = "gpio-single";
+		gpios = <0x36 0x07 0x00>;
+	};
+
+	hat-22-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x91>;
+		gpio-line-names = "GPIO25";
+		beagle-gpio-pi = "GPIO25";
+		compatible = "gpio-single";
+		gpios = <0x3a 0x2a 0x00>;
+	};
+
+	chosen {
+		u-boot,version = "2023.04-g93735daa";
+		linux,initrd-end = <0x00 0x8ffff714>;
+		bootargs = "console=ttyS2,115200n8 root=/dev/mmcblk1p3 ro rootfstype=ext4 resume=/dev/mmcblk1p2 rootwait net.ifnames=0 quiet";
+		base_dtb = "k3-am67a-beagley-ai.dts";
+		base_dtb_timestamp = "Tue Jun 18 23:40:35 2024";
+		linux,initrd-start = <0x00 0x8ea0d000>;
+		stdout-path = "/bus@f0000/serial@2800000";
+	};
+
+	hat-38-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xb4>;
+		gpio-line-names = "GPIO20";
+		beagle-gpio-pi = "GPIO20";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0a 0x00>;
+	};
+
+	regulator-mmc1 {
+		regulator-max-microvolt = <0x325aa0>;
+		pinctrl-names = "default";
+		regulator-boot-on;
+		gpio = <0x36 0x32 0x00>;
+		pinctrl-0 = <0xb9>;
+		bootph-all;
+		enable-active-high;
+		regulator-min-microvolt = <0x325aa0>;
+		regulator-name = "vdd_mmc1";
+		compatible = "regulator-fixed";
+		phandle = <0x33>;
+	};
+
+	hat-10-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x76>;
+		gpio-line-names = "GPIO15";
+		beagle-gpio-pi = "GPIO15";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0d 0x00>;
+	};
+
+	hat-10-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x78>;
+		gpio-line-names = "GPIO15";
+		beagle-gpio-pi = "GPIO15";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0d 0x00>;
+	};
+
+	hat-31-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa2>;
+		gpio-line-names = "GPIO6";
+		beagle-gpio-pi = "GPIO6";
+		compatible = "gpio-single";
+		gpios = <0x36 0x11 0x00>;
+	};
+
+	hat-23-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x95>;
+		gpio-line-names = "GPIO11";
+		beagle-gpio-pi = "GPIO11";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x02 0x00>;
+	};
+
+	mipi-switch {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xc2>;
+		compatible = "gpio-leds";
+		phandle = <0x1a1>;
+
+		sel-pin {
+			label = "MIPI_SWITCH_SEL";
+			default-state = "off";
+			gpios = <0x3a 0x02 0x00>;
+		};
+
+		oe-pin {
+			label = "MIPI_SWITCH_OE";
+			default-state = "on";
+			gpios = <0x3a 0x01 0x00>;
+		};
+	};
+
+	hat-16-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x85>;
+		gpio-line-names = "GPIO23";
+		beagle-gpio-pi = "GPIO23";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x07 0x00>;
+	};
+
+	pmu {
+		interrupts = <0x01 0x07 0x04>;
+		compatible = "arm,cortex-a53-pmu";
+		phandle = <0xc6>;
+	};
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		cpu@1 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x03 0x88 0x00>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			d-cache-size = <0x8000>;
+			next-level-cache = <0x5f>;
+			i-cache-size = <0x8000>;
+			reg = <0x01>;
+			enable-method = "psci";
+			phandle = <0x5c>;
+			d-cache-sets = <0x80>;
+			operating-points-v2 = <0x60>;
+			i-cache-sets = <0x100>;
+		};
+
+		cpu-map {
+
+			cluster0 {
+				phandle = <0x194>;
+
+				core3 {
+					cpu = <0x5e>;
+				};
+
+				core1 {
+					cpu = <0x5c>;
+				};
+
+				core2 {
+					cpu = <0x5d>;
+				};
+
+				core0 {
+					cpu = <0x5b>;
+				};
+			};
+		};
+
+		cpu@2 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x03 0x89 0x00>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			d-cache-size = <0x8000>;
+			next-level-cache = <0x5f>;
+			i-cache-size = <0x8000>;
+			reg = <0x02>;
+			enable-method = "psci";
+			phandle = <0x5d>;
+			d-cache-sets = <0x80>;
+			operating-points-v2 = <0x60>;
+			i-cache-sets = <0x100>;
+		};
+
+		cpu@0 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x03 0x87 0x00>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			d-cache-size = <0x8000>;
+			next-level-cache = <0x5f>;
+			i-cache-size = <0x8000>;
+			reg = <0x00>;
+			enable-method = "psci";
+			phandle = <0x5b>;
+			d-cache-sets = <0x80>;
+			operating-points-v2 = <0x60>;
+			i-cache-sets = <0x100>;
+		};
+
+		cpu@3 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x03 0x8a 0x00>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			d-cache-size = <0x8000>;
+			next-level-cache = <0x5f>;
+			i-cache-size = <0x8000>;
+			reg = <0x03>;
+			enable-method = "psci";
+			phandle = <0x5e>;
+			d-cache-sets = <0x80>;
+			operating-points-v2 = <0x60>;
+			i-cache-sets = <0x100>;
+		};
+	};
+
+	__symbols__ {
+		it66122 = "/bus@f0000/i2c@20010000/bridge-hdmi@4c";
+		inta_main_dmss_csi = "/bus@f0000/bus@4e000000/interrupt-controller@4e400000";
+		mcasp1 = "/bus@f0000/audio-controller@2b10000";
+		mcu_i2c0 = "/bus@f0000/bus@4000000/i2c@4900000";
+		hat_40_eqep = "/bus@f0000/pinctrl@f4000/hat-40-eqep-pins";
+		main_conf = "/bus@f0000/bus@100000";
+		ldo3_reg = "/bus@f0000/bus@b00000/i2c@2b200000/pmic@30/regulators/ldo3";
+		hat_27_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-27-gpio-pins";
+		e5010 = "/bus@f0000/e5010@fd20000";
+		mcu_r5fss0_core0_memory_region = "/reserved-memory/mcu-r5fss-memory-region@a1100000";
+		csi0_port3 = "/bus@f0000/ticsi2rx@30102000/csi-bridge@30101000/ports/port@3";
+		thermal_zones = "/thermal-zones";
+		hat_08_spi = "/bus@f0000/pinctrl@f4000/hat-08-spi-pins";
+		hat_11_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-11-gpio-pd-pins";
+		hat_03_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-03-gpio-pu-pins";
+		hat_11_eqep = "/bus@f0000/pinctrl@f4000/hat-11-eqep-pins";
+		main_gpio_intr = "/bus@f0000/interrupt-controller@a00000";
+		hat_32_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-32-gpio-pd-pins";
+		hat_24_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-24-gpio-pu-pins";
+		csi2_port4 = "/bus@f0000/ticsi2rx@30142000/csi-bridge@30141000/ports/port@4";
+		cdns_csi2rx2 = "/bus@f0000/ticsi2rx@30142000/csi-bridge@30141000";
+		hat_36_spi = "/bus@f0000/pinctrl@f4000/hat-36-spi-pins";
+		epwm2 = "/bus@f0000/pwm@23020000";
+		pmic_irq_pins_default = "/bus@f0000/pinctrl@f4000/pmic-irq-default-pins";
+		gic500 = "/bus@f0000/interrupt-controller@1800000";
+		vdd_3v3 = "/regulator-2";
+		main_mcan1 = "/bus@f0000/can@20711000";
+		main_rti15 = "/bus@f0000/watchdog@e0f0000";
+		main_bcdma_csi = "/bus@f0000/bus@4e000000/dma-controller@4e230000";
+		hat_15_gpio = "/bus@f0000/pinctrl@f4000/hat-15-gpio-pins";
+		wlan_en = "/regulator-3";
+		hat_11_spi = "/bus@f0000/pinctrl@f4000/hat-11-spi-pins";
+		main_timer3 = "/bus@f0000/timer@2430000";
+		dmsc = "/bus@f0000/system-controller@44043000";
+		main0_active1 = "/thermal-zones/main0-thermal/trips/trip-active1";
+		main_uart4 = "/bus@f0000/serial@2840000";
+		ecap0 = "/bus@f0000/pwm@23100000";
+		hat_05_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-05-gpio-pd-pins";
+		csi0_i2c = "/bus@f0000/i2c@20020000";
+		crypto = "/bus@f0000/crypto@40900000";
+		k3_pds = "/bus@f0000/system-controller@44043000/power-controller";
+		hat_26_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-26-gpio-pd-pins";
+		hat_18_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-18-gpio-pu-pins";
+		mipi_switch_pins = "/bus@f0000/pinctrl@f4000/mipi-switch-default-pins";
+		chipid = "/bus@f0000/bus@b00000/syscon@43000000/chipid@14";
+		dss1_ports = "/bus@f0000/dss@30220000/ports";
+		hat_38_pwm = "/bus@f0000/pinctrl@f4000/hat-38-pwm-pins";
+		main0_crit = "/thermal-zones/main0-thermal/trips/main0-crit";
+		hat_32_gpio = "/bus@f0000/pinctrl@f4000/hat-32-gpio-pins";
+		mcu_r5fss0_core0 = "/bus@f0000/bus@4000000/r5fss@79000000/r5f@79000000";
+		csi0_gpio_pins_default = "/bus@f0000/bus@4000000/pinctrl@4084000/csi0-gpio-default-pins";
+		dsi0_csi1_i2c = "/bus@f0000/i2c@20000000";
+		serdes1 = "/wiz@f010000/serdes@f010000";
+		hat_03_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-03-gpio-pins";
+		cluster0 = "/cpus/cpu-map/cluster0";
+		hat_12_pwm_ecap = "/bus@f0000/pinctrl@f4000/hat-12-pwm-ecap-pins";
+		dphy3 = "/bus@f0000/phy@30170000";
+		hdmi_gpio_pins_default = "/bus@f0000/bus@4000000/pinctrl@4084000/hdmi-gpio-default-pins";
+		hat_11_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-11-gpio-pu-pins";
+		hat_40_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-40-gpio-pd-pins";
+		hat_32_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-32-gpio-pu-pins";
+		mcu_oldi_touchscreen_default_pins = "/bus@f0000/bus@4000000/pinctrl@4084000/mcu-touchscreen-default-pins";
+		csi0_port1 = "/bus@f0000/ticsi2rx@30102000/csi-bridge@30101000/ports/port@1";
+		hat_10_uart1_rxd = "/bus@f0000/pinctrl@f4000/hat-10-uart1-rxd-pins";
+		serdes1_pcie_link = "/wiz@f010000/serdes@f010000/phy@0";
+		mcu_pmx_range = "/bus@f0000/bus@4000000/pinctrl@4084000/gpio-range";
+		csi2_port2 = "/bus@f0000/ticsi2rx@30142000/csi-bridge@30141000/ports/port@2";
+		secure_tfa_ddr = "/reserved-memory/tfa@9e780000";
+		cdns_csi2rx0 = "/bus@f0000/ticsi2rx@30102000/csi-bridge@30101000";
+		hat_36_audio = "/bus@f0000/pinctrl@f4000/hat-36-audio-pins";
+		epwm0 = "/bus@f0000/pwm@23000000";
+		vdd_sd_dv_pins_default = "/bus@f0000/pinctrl@f4000/vdd-sd-dv-default-pins";
+		mcu_gpio0 = "/bus@f0000/bus@4000000/gpio@4201000";
+		hat_38_gpio = "/bus@f0000/pinctrl@f4000/hat-38-gpio-pins";
+		wkup_r5fss0_core0_memory_region = "/reserved-memory/r5f-memory@a0100000";
+		gpu = "/bus@f0000/gpu@fd80000";
+		rtos_ipc_memory_region = "/reserved-memory/ipc-memories@a5000000";
+		main_timer1 = "/bus@f0000/timer@2410000";
+		hat_13_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-13-gpio-pd-pins";
+		hat_05_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-05-gpio-pu-pins";
+		hat_26_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-26-gpio-pu-pins";
+		main_i2c3 = "/bus@f0000/i2c@20030000";
+		main_uart2 = "/bus@f0000/serial@2820000";
+		wkup_i2c0_pins_default = "/bus@f0000/bus@4000000/pinctrl@4084000/wkup-i2c0-default-pins";
+		mailbox0_cluster3 = "/bus@f0000/mailbox@29030000";
+		mbox_c7x_0 = "/bus@f0000/mailbox@29020000/mbox-c7x-0";
+		hat_26_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-26-gpio-pins";
+		serdes_ln_ctrl = "/bus@f0000/bus@100000/mux-controller@4080";
+		hat_10_eqep = "/bus@f0000/pinctrl@f4000/hat-10-eqep-pins";
+		mcu_r5fss0 = "/bus@f0000/bus@4000000/r5fss@79000000";
+		c7x_1 = "/bus@f0000/dsp@7e200000";
+		dphy1 = "/bus@f0000/phy@30130000";
+		hat_13_audio = "/bus@f0000/pinctrl@f4000/hat-13-audio-pins";
+		hat_07_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-07-gpio-pd-pins";
+		usb1 = "/cdns-usb@f920000/usb@31200000";
+		hat_28_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-28-gpio-pd-pins";
+		main_oldi_backlight_default_pins = "/bus@f0000/pinctrl@f4000/main-backlight-default-pins";
+		hat_40_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-40-gpio-pu-pins";
+		main0_thermal = "/thermal-zones/main0-thermal";
+		usbss0 = "/bus@f0000/dwc3-usb@f900000";
+		hat_11_uart6_txd = "/bus@f0000/pinctrl@f4000/hat-11-uart6-txd-pins";
+		hat_28_i2c = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-28-i2c-pins";
+		dss1_dpi0_out = "/bus@f0000/dss@30220000/ports/port@0/endpoint";
+		main_spi2 = "/bus@f0000/spi@20120000";
+		dss1 = "/bus@f0000/dss@30220000";
+		main_mmc1_pins_default = "/bus@f0000/pinctrl@f4000/main-mmc1-default-pins";
+		csi2_port0 = "/bus@f0000/ticsi2rx@30142000/csi-bridge@30141000/ports/port@0";
+		main_bcdma = "/bus@f0000/bus@48000000/dma-controller@485c0100";
+		c7x_1_memory_region = "/reserved-memory/c7x-memory@a4100000";
+		hat_03_i2c = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-03-i2c-pins";
+		hat_31_gpio = "/bus@f0000/pinctrl@f4000/hat-31-gpio-pins";
+		hat_21_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-21-gpio-pd-pins";
+		hat_13_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-13-gpio-pu-pins";
+		main_i2c1 = "/bus@f0000/i2c@20010000";
+		main_uart0 = "/bus@f0000/serial@2800000";
+		oc_sram = "/bus@f0000/sram@70000000";
+		it66122_out = "/bus@f0000/i2c@20010000/bridge-hdmi@4c/ports/port@1/endpoint";
+		mailbox0_cluster1 = "/bus@f0000/mailbox@29010000";
+		hat_31_pwm = "/bus@f0000/pinctrl@f4000/hat-31-pwm-pins";
+		eqep1 = "/bus@f0000/counter@23210000";
+		main_i2c2_pins_default = "/bus@f0000/pinctrl@f4000/main-i2c2-default-pins";
+		ldo4_reg = "/bus@f0000/bus@b00000/i2c@2b200000/pmic@30/regulators/ldo4";
+		ti_csi2rx3 = "/bus@f0000/ticsi2rx@30162000";
+		c7x_1_dma_memory_region = "/reserved-memory/c7x-dma-memory@a4000000";
+		vsys_io_1v8 = "/regulator-vsys-io-1v8";
+		hat_15_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-15-gpio-pd-pins";
+		hat_07_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-07-gpio-pu-pins";
+		hat_36_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-36-gpio-pd-pins";
+		wkup_rti0 = "/bus@f0000/bus@b00000/watchdog@2b000000";
+		hat_28_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-28-gpio-pu-pins";
+		l2_0 = "/l2-cache0";
+		vdd_mmc1 = "/regulator-mmc1";
+		mcu_mcan1 = "/bus@f0000/bus@4000000/can@4e18000";
+		wifi_en_pins_default = "/bus@f0000/pinctrl@f4000/wifi-en-default-pins";
+		epwm_tbclk = "/bus@f0000/bus@100000/clock-controller@4130";
+		hat_37_gpio = "/bus@f0000/pinctrl@f4000/hat-37-gpio-pins";
+		csi1_port3 = "/bus@f0000/ticsi2rx@30122000/csi-bridge@30121000/ports/port@3";
+		main_oldi_touchscreen_default_pins = "/bus@f0000/pinctrl@f4000/main-touchscreen-default-pins";
+		csi3_port4 = "/bus@f0000/ticsi2rx@30162000/csi-bridge@30161000/ports/port@4";
+		hat_08_gpio = "/bus@f0000/pinctrl@f4000/hat-08-gpio-pins";
+		wkup_r5fss0 = "/bus@f0000/bus@b00000/r5fss@78000000";
+		main_spi0 = "/bus@f0000/spi@20100000";
+		hat_08_uart1_txd = "/bus@f0000/pinctrl@f4000/hat-08-uart1-txd-pins";
+		hat_12_spi = "/bus@f0000/pinctrl@f4000/hat-12-spi-pins";
+		cpu3 = "/cpus/cpu@3";
+		hat_10_pwm = "/bus@f0000/pinctrl@f4000/hat-10-pwm-pins";
+		hat_40_spi = "/bus@f0000/pinctrl@f4000/hat-40-spi-pins";
+		hat_21_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-21-gpio-pu-pins";
+		main2_thermal = "/thermal-zones/main2-thermal";
+		main_r5fss0_core0 = "/bus@f0000/r5fss@78400000/r5f@78400000";
+		main_gpio1 = "/bus@f0000/gpio@601000";
+		main_rti2 = "/bus@f0000/watchdog@e020000";
+		pcie0_rc = "/pcie@f102000";
+		cbass_wakeup = "/bus@f0000/bus@b00000";
+		wlcore = "/bus@f0000/mmc@fa20000/wlcore@2";
+		hat_10_audio = "/bus@f0000/pinctrl@f4000/hat-10-audio-pins";
+		wifi_32k_clk = "/bus@f0000/bus@4000000/pinctrl@4084000/mcu-clk-out-default-pins";
+		hat_13_gpio = "/bus@f0000/pinctrl@f4000/hat-13-gpio-pins";
+		mcu_timer2 = "/bus@f0000/bus@4000000/timer@4820000";
+		ti_csi2rx1 = "/bus@f0000/ticsi2rx@30122000";
+		hat_23_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-23-gpio-pd-pins";
+		hat_15_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-15-gpio-pu-pins";
+		hat_36_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-36-gpio-pu-pins";
+		dphy_tx0 = "/bus@f0000/phy@301c0000";
+		serdes_wiz1 = "/wiz@f010000";
+		vpu = "/bus@f0000/video-codec@30210000";
+		spi_gpio_default_pins = "/bus@f0000/bus@4000000/pinctrl@4084000/spi-gpio-pins";
+		main_esm = "/bus@f0000/esm@420000";
+		secure_ddr = "/reserved-memory/optee@9e800000";
+		csi1_port1 = "/bus@f0000/ticsi2rx@30122000/csi-bridge@30121000/ports/port@1";
+		psci = "/firmware/psci";
+		sdhci2 = "/bus@f0000/mmc@fa20000";
+		csi3_port2 = "/bus@f0000/ticsi2rx@30162000/csi-bridge@30161000/ports/port@2";
+		wkup_uart0_pins_default = "/bus@f0000/bus@4000000/pinctrl@4084000/wkup-uart0-default-pins";
+		cpsw_port2 = "/bus@f0000/ethernet@8000000/ethernet-ports/port@2";
+		mcu_gpio_intr = "/bus@f0000/bus@4000000/interrupt-controller@4210000";
+		hat_37_audio = "/bus@f0000/pinctrl@f4000/hat-37-audio-pins";
+		wifi_wlirq_pins_default = "/bus@f0000/pinctrl@f4000/wifi-wlirq-default-pins";
+		main_timer6 = "/bus@f0000/timer@2460000";
+		cpu1 = "/cpus/cpu@1";
+		vdd_sd_dv = "/regulator-TLV71033";
+		hat_38_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-38-gpio-pd-pins";
+		main_r5fss0 = "/bus@f0000/r5fss@78400000";
+		rgmii1_pins_default = "/bus@f0000/pinctrl@f4000/rgmii1-default-pins";
+		buck1_reg = "/bus@f0000/bus@b00000/i2c@2b200000/pmic@30/regulators/buck1";
+		hat_19_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-19-gpio-pins";
+		main_dpi_pins_default = "/bus@f0000/pinctrl@f4000/main-dpi-default-pins";
+		csi1_gpio_pins_default = "/bus@f0000/pinctrl@f4000/csi1-gpio-default-pins";
+		vpu_opp_table = "/bus@f0000/video-codec@30210000/opp-table";
+		main_rti0 = "/bus@f0000/watchdog@e000000";
+		mdio_pins_default = "/bus@f0000/pinctrl@f4000/mdio-default-pins";
+		sound0 = "/sound";
+		wkup_rtc0 = "/bus@f0000/bus@b00000/rtc@2b1f0000";
+		hat_36_gpio = "/bus@f0000/pinctrl@f4000/hat-36-gpio-pins";
+		gbe_pmx_obsclk = "/bus@f0000/bus@4000000/pinctrl@4084000/gbe-pmx-obsclk-default-pins";
+		mcasp2 = "/bus@f0000/audio-controller@2b20000";
+		hat_10_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-10-gpio-pd-pins";
+		hat_31_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-31-gpio-pd-pins";
+		hat_23_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-23-gpio-pu-pins";
+		fss = "/bus@f0000/bus@fc00000";
+		cbass_main = "/bus@f0000";
+		gic_its = "/bus@f0000/interrupt-controller@1800000/msi-controller@1820000";
+		hat_07_gpio = "/bus@f0000/pinctrl@f4000/hat-07-gpio-pins";
+		mcu_timer0 = "/bus@f0000/bus@4000000/timer@4800000";
+		main_pmx0 = "/bus@f0000/pinctrl@f4000";
+		csi0_port4 = "/bus@f0000/ticsi2rx@30102000/csi-bridge@30101000/ports/port@4";
+		hat_38_eqep = "/bus@f0000/pinctrl@f4000/hat-38-eqep-pins";
+		cdns_csi2rx3 = "/bus@f0000/ticsi2rx@30162000/csi-bridge@30161000";
+		hat_24_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-24-gpio-pins";
+		sdhci0 = "/bus@f0000/mmc@fa10000";
+		hat_29_pwm = "/bus@f0000/pinctrl@f4000/hat-29-pwm-pins";
+		csi3_port0 = "/bus@f0000/ticsi2rx@30162000/csi-bridge@30161000/ports/port@0";
+		ldo1_reg = "/bus@f0000/bus@b00000/i2c@2b200000/pmic@30/regulators/ldo1";
+		mcu_oldi_backlight_default_pins = "/bus@f0000/bus@4000000/pinctrl@4084000/mcu-backlight-default-pins";
+		hat_38_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-38-gpio-pu-pins";
+		mcu_uart0 = "/bus@f0000/bus@4000000/serial@4a00000";
+		main_timer4 = "/bus@f0000/timer@2440000";
+		main_gpio0_ioexp_intr_pins_default = "/bus@f0000/pinctrl@f4000/main-gpio0-ioexp-intr-default-pins";
+		main0_active2 = "/thermal-zones/main0-thermal/trips/trip-active2";
+		main_uart5 = "/bus@f0000/serial@2850000";
+		mcu_spi0 = "/bus@f0000/bus@4000000/spi@4b00000";
+		hat_40_audio = "/bus@f0000/pinctrl@f4000/hat-40-audio-pins";
+		ecap1 = "/bus@f0000/pwm@23110000";
+		cbass_mcu = "/bus@f0000/bus@4000000";
+		hat_26_wkup_uart0_rxd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-26-wkup-uart0-rxd-pins";
+		mcu_r5fss0_core0_dma_memory_region = "/reserved-memory/mcu-r5fss-dma-memory-region@a1000000";
+		serdes0_usb_link = "/wiz@f000000/serdes@f000000/phy@0";
+		hat_12_gpio = "/bus@f0000/pinctrl@f4000/hat-12-gpio-pins";
+		main_uart6_pins_default = "/bus@f0000/pinctrl@f4000/main-uart6-default-pins";
+		dss0_pins_default = "/bus@f0000/pinctrl@f4000/dss0-default-pins";
+		hat_32_pwm = "/bus@f0000/pinctrl@f4000/hat-32-pwm-pins";
+		hat_08_audio = "/bus@f0000/pinctrl@f4000/hat-08-audio-pins";
+		hat_19_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-19-gpio-pd-pins";
+		hat_10_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-10-gpio-pu-pins";
+		hat_31_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-31-gpio-pu-pins";
+		wkup_r5fss0_core0 = "/bus@f0000/bus@b00000/r5fss@78000000/r5f@78000000";
+		hat_08_pwm = "/bus@f0000/pinctrl@f4000/hat-08-pwm-pins";
+		mcasp0 = "/bus@f0000/audio-controller@2b00000";
+		main_pktdma = "/bus@f0000/bus@48000000/dma-controller@485c0000";
+		mbox_r5_0 = "/bus@f0000/mailbox@29000000/mbox-r5-0";
+		pwm_fan_pins = "/bus@f0000/pinctrl@f4000/pwm-fan-pins";
+		main_r5fss0_core0_dma_memory_region = "/reserved-memory/main-r5fss-dma-memory-region@a2000000";
+		csi0_port2 = "/bus@f0000/ticsi2rx@30102000/csi-bridge@30101000/ports/port@2";
+		vsys_io_1v2 = "/regulator-vsys-io-1v2";
+		mipi_switch = "/mipi-switch";
+		csi2_port3 = "/bus@f0000/ticsi2rx@30142000/csi-bridge@30141000/ports/port@3";
+		cdns_csi2rx1 = "/bus@f0000/ticsi2rx@30122000/csi-bridge@30121000";
+		wifi_pins_default = "/bus@f0000/pinctrl@f4000/wifi-default-pins";
+		epwm1 = "/bus@f0000/pwm@23010000";
+		hat_18_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-18-gpio-pins";
+		main_mcan0 = "/bus@f0000/can@20701000";
+		hat_12_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-12-gpio-pd-pins";
+		hat_15_i2c = "/bus@f0000/pinctrl@f4000/hat-15-i2c-pins";
+		hat_33_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-33-gpio-pd-pins";
+		main_timer2 = "/bus@f0000/timer@2420000";
+		dsi0 = "/bus@f0000/dsi@30500000";
+		hub_3_0 = "/cdns-usb@f920000/usb@31200000/hub@2";
+		wkup_uart0 = "/bus@f0000/bus@b00000/target-module@2b300050/serial@0";
+		main0_active0 = "/thermal-zones/main0-thermal/trips/trip-active0";
+		hat_35_gpio = "/bus@f0000/pinctrl@f4000/hat-35-gpio-pins";
+		main_uart3 = "/bus@f0000/serial@2830000";
+		inta_main_dmss = "/bus@f0000/bus@48000000/interrupt-controller@48000000";
+		vsys_5v0 = "/regulator-1";
+		hdmi0 = "/connector-hdmi";
+		main_usb1_pins_default = "/bus@f0000/pinctrl@f4000/main-usb1-default-pins";
+		reserved_memory = "/reserved-memory";
+		mcu_i2c0_pins_default = "/bus@f0000/bus@4000000/pinctrl@4084000/mcu-i2c0-default-pins";
+		mbox_c7x_1 = "/bus@f0000/mailbox@29030000/mbox-c7x-1";
+		led_pins_default = "/bus@f0000/pinctrl@f4000/led-default-pins";
+		spi_gpio = "/spi";
+		hat_27_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-27-gpio-pd-pins";
+		hat_19_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-19-gpio-pu-pins";
+		hat_36_uart6_rxd = "/bus@f0000/pinctrl@f4000/hat-36-uart6-rxd-pins";
+		serdes0 = "/wiz@f000000/serdes@f000000";
+		hat_11_audio = "/bus@f0000/pinctrl@f4000/hat-11-audio-pins";
+		mcu_rti0 = "/bus@f0000/bus@4000000/watchdog@4880000";
+		dphy2 = "/bus@f0000/phy@30150000";
+		main_i2c0_pins_default = "/bus@f0000/pinctrl@f4000/main-i2c0-default-pins";
+		hat_23_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-23-gpio-pins";
+		hat_08_eqep = "/bus@f0000/pinctrl@f4000/hat-08-eqep-pins";
+		main_uart0_pins_default = "/bus@f0000/pinctrl@f4000/main-uart0-default-pins";
+		wkup_i2c0 = "/bus@f0000/bus@b00000/i2c@2b200000";
+		hat_22_i2c = "/bus@f0000/pinctrl@f4000/hat-22-i2c-pins";
+		usbss1 = "/cdns-usb@f920000";
+		hat_18_wkup_uart0_txd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-18-wkup-uart0-txd-pins";
+		csi0_port0 = "/bus@f0000/ticsi2rx@30102000/csi-bridge@30101000/ports/port@0";
+		hat_40_gpio = "/bus@f0000/pinctrl@f4000/hat-40-gpio-pins";
+		csi2_port1 = "/bus@f0000/ticsi2rx@30142000/csi-bridge@30141000/ports/port@1";
+		mcu_pmx0 = "/bus@f0000/bus@4000000/pinctrl@4084000";
+		main_pmx0_range = "/bus@f0000/pinctrl@f4000/gpio-range";
+		hat_12_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-12-gpio-pu-pins";
+		hat_33_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-33-gpio-pu-pins";
+		it66122_in = "/bus@f0000/i2c@20010000/bridge-hdmi@4c/ports/port@0/endpoint";
+		pcie0_intc = "/pcie@f102000/interrupt-controller";
+		hat_11_gpio = "/bus@f0000/pinctrl@f4000/hat-11-gpio-pins";
+		hat_38_audio = "/bus@f0000/pinctrl@f4000/hat-38-audio-pins";
+		buck2_reg = "/bus@f0000/bus@b00000/i2c@2b200000/pmic@30/regulators/buck2";
+		ospi0_pins_default = "/bus@f0000/pinctrl@f4000/ospi0-default-pins";
+		dmss = "/bus@f0000/bus@48000000";
+		main_timer0 = "/bus@f0000/timer@2400000";
+		main_i2c2 = "/bus@f0000/i2c@20020000";
+		hat_29_gpio = "/bus@f0000/pinctrl@f4000/hat-29-gpio-pins";
+		main_uart1 = "/bus@f0000/serial@2810000";
+		wkup_r5fss0_core0_dma_memory_region = "/reserved-memory/r5f-dma-memory@a0000000";
+		k3_clks = "/bus@f0000/system-controller@44043000/clock-controller";
+		mailbox0_cluster2 = "/bus@f0000/mailbox@29020000";
+		hat_35_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-35-gpio-pd-pins";
+		hat_27_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-27-gpio-pu-pins";
+		eqep2 = "/bus@f0000/counter@23220000";
+		c7x_0 = "/bus@f0000/dsp@7e000000";
+		hwspinlock = "/bus@f0000/spinlock@2a000000";
+		dss_oldi_io_ctrl = "/bus@f0000/bus@100000/dss-oldi-io-ctrl@8600";
+		dphy0 = "/bus@f0000/phy@30110000";
+		usb0 = "/bus@f0000/dwc3-usb@f900000/usb@31000000";
+		hat_05_i2c = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-05-i2c-pins";
+		hat_15_audio = "/bus@f0000/pinctrl@f4000/hat-15-audio-pins";
+		csi1_port4 = "/bus@f0000/ticsi2rx@30122000/csi-bridge@30121000/ports/port@4";
+		tps65219 = "/bus@f0000/bus@b00000/i2c@2b200000/pmic@30";
+		cpsw3g_phy0 = "/bus@f0000/ethernet@8000000/mdio@f00/ethernet-phy@0";
+		ldo2_reg = "/bus@f0000/bus@b00000/i2c@2b200000/pmic@30/regulators/ldo2";
+		hat_08_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-08-gpio-pd-pins";
+		main_spi1 = "/bus@f0000/spi@20110000";
+		hat_29_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-29-gpio-pd-pins";
+		dss0 = "/bus@f0000/dss@30200000";
+		main2_crit = "/thermal-zones/main2-thermal/trips/main2-crit";
+		mbox_mcu_r5_0 = "/bus@f0000/mailbox@29010000/mbox-mcu-r5-0";
+		hat_36_pwm_ecap = "/bus@f0000/pinctrl@f4000/hat-36-pwm-ecap-pins";
+		mcu_ram = "/bus@f0000/bus@4000000/sram@79100000";
+		main1_thermal = "/thermal-zones/main1-thermal";
+		pcie_pins_default = "/bus@f0000/bus@4000000/pinctrl@4084000/pcie-default-pins";
+		hat_35_spi = "/bus@f0000/pinctrl@f4000/hat-35-spi-pins";
+		hat_05_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-05-gpio-pins";
+		hat_33_pwm = "/bus@f0000/pinctrl@f4000/hat-33-pwm-pins";
+		c7x_0_memory_region = "/reserved-memory/c7x-memory@a3100000";
+		main_rti3 = "/bus@f0000/watchdog@e030000";
+		hat_36_eqep = "/bus@f0000/pinctrl@f4000/hat-36-eqep-pins";
+		hat_10_spi = "/bus@f0000/pinctrl@f4000/hat-10-spi-pins";
+		dss0_ports = "/bus@f0000/dss@30200000/ports";
+		main_i2c0 = "/bus@f0000/i2c@20000000";
+		hat_22_gpio = "/bus@f0000/pinctrl@f4000/hat-22-gpio-pins";
+		hat_22_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-22-gpio-pd-pins";
+		hat_35_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-35-gpio-pu-pins";
+		hat_07_uart6_rxd = "/bus@f0000/pinctrl@f4000/hat-07-uart6-rxd-pins";
+		phy_gmii_sel = "/bus@f0000/bus@100000/phy@4044";
+		wkup_vtm0 = "/bus@f0000/bus@b00000/temperature-sensor@b00000";
+		mailbox0_cluster0 = "/bus@f0000/mailbox@29000000";
+		eqep0 = "/bus@f0000/counter@23200000";
+		a53_opp_table = "/opp-table";
+		mcu_timer3 = "/bus@f0000/bus@4000000/timer@4830000";
+		main_mcasp1_pins_default = "/bus@f0000/pinctrl@f4000/main-mcasp1-default-pins";
+		ti_csi2rx2 = "/bus@f0000/ticsi2rx@30142000";
+		serdes_refclk = "/clock-cmnrefclk";
+		a53_timer0 = "/timer-cl0-cpu0";
+		hat_10_gpio = "/bus@f0000/pinctrl@f4000/hat-10-gpio-pins";
+		mcu_mcan0 = "/bus@f0000/bus@4000000/can@4e08000";
+		hdmi_dailink_master = "/sound/simple-audio-card,cpu";
+		usb_hub = "/bus@f0000/pinctrl@f4000/usb-hub-default-pins";
+		csi1_port2 = "/bus@f0000/ticsi2rx@30122000/csi-bridge@30121000/ports/port@2";
+		secure_proxy_main = "/bus@f0000/bus@48000000/mailbox@4d000000";
+		hat_16_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-16-gpio-pd-pins";
+		hat_08_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-08-gpio-pu-pins";
+		k3_reset = "/bus@f0000/system-controller@44043000/reset-controller";
+		hat_35_audio = "/bus@f0000/pinctrl@f4000/hat-35-audio-pins";
+		pmu = "/pmu";
+		hat_37_gpio_pd = "/bus@f0000/pinctrl@f4000/hat-37-gpio-pd-pins";
+		hat_29_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-29-gpio-pu-pins";
+		csi3_port3 = "/bus@f0000/ticsi2rx@30162000/csi-bridge@30161000/ports/port@3";
+		hat_40_pwm = "/bus@f0000/pinctrl@f4000/hat-40-pwm-pins";
+		fan = "/cooling_fan";
+		vdd_3v3_sd_pins_default = "/bus@f0000/pinctrl@f4000/vdd-3v3-sd-default-pins";
+		hat_40_pwm_ecap = "/bus@f0000/pinctrl@f4000/hat-40-pwm-ecap-pins";
+		hat_28_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-28-gpio-pins";
+		mcu_esm = "/bus@f0000/bus@4000000/esm@4100000";
+		main_timer7 = "/bus@f0000/timer@2470000";
+		mbox_main_r5_0 = "/bus@f0000/mailbox@29030000/mbox-main-r5-0";
+		cpu2 = "/cpus/cpu@2";
+		wkup_conf = "/bus@f0000/bus@b00000/syscon@43000000";
+		hat_12_eqep = "/bus@f0000/pinctrl@f4000/hat-12-eqep-pins";
+		hat_11_pwm_ecap = "/bus@f0000/pinctrl@f4000/hat-11-pwm-ecap-pins";
+		main_gpio0 = "/bus@f0000/gpio@600000";
+		main_rti1 = "/bus@f0000/watchdog@e010000";
+		hat_22_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-22-gpio-pu-pins";
+		hat_32_pwm_ecap = "/bus@f0000/pinctrl@f4000/hat-32-pwm-ecap-pins";
+		hat_16_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-16-gpio-pins";
+		cpsw3g = "/bus@f0000/ethernet@8000000";
+		main_r5fss0_core0_memory_region = "/reserved-memory/main-r5fss-memory-region@a2100000";
+		hub_2_0 = "/cdns-usb@f920000/usb@31200000/hub@1";
+		hdmi_connector_in = "/connector-hdmi/port/endpoint";
+		hat_12_audio = "/bus@f0000/pinctrl@f4000/hat-12-audio-pins";
+		mcu_timer1 = "/bus@f0000/bus@4000000/timer@4810000";
+		ti_csi2rx0 = "/bus@f0000/ticsi2rx@30102000";
+		main1_crit = "/thermal-zones/main1-thermal/trips/main1-crit";
+		hat_33_gpio = "/bus@f0000/pinctrl@f4000/hat-33-gpio-pins";
+		serdes_wiz0 = "/wiz@f000000";
+		ospi0 = "/bus@f0000/bus@fc00000/spi@fc40000";
+		hat_03_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-03-gpio-pd-pins";
+		c7x_0_dma_memory_region = "/reserved-memory/c7x-dma-memory@a3000000";
+		hat_24_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-24-gpio-pd-pins";
+		hat_16_gpio_pu = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-16-gpio-pu-pins";
+		hat_37_gpio_pu = "/bus@f0000/pinctrl@f4000/hat-37-gpio-pu-pins";
+		csi1_port0 = "/bus@f0000/ticsi2rx@30122000/csi-bridge@30121000/ports/port@0";
+		sdhci1 = "/bus@f0000/mmc@fa00000";
+		rtc = "/bus@f0000/bus@b00000/i2c@2b200000/rtc@68";
+		csi3_port1 = "/bus@f0000/ticsi2rx@30162000/csi-bridge@30161000/ports/port@1";
+		hat_27_i2c = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-27-i2c-pins";
+		secure_proxy_sa3 = "/bus@f0000/mailbox@43600000";
+		hat_35_eqep = "/bus@f0000/pinctrl@f4000/hat-35-eqep-pins";
+		cpsw_port1 = "/bus@f0000/ethernet@8000000/ethernet-ports/port@1";
+		cpsw3g_mdio = "/bus@f0000/ethernet@8000000/mdio@f00";
+		main_i2c1_pins_default = "/bus@f0000/pinctrl@f4000/main-i2c1-default-pins";
+		hat_21_gpio = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-21-gpio-pins";
+		main_timer5 = "/bus@f0000/timer@2450000";
+		cpu0 = "/cpus/cpu@0";
+		main_uart1_pins_default = "/bus@f0000/pinctrl@f4000/main-uart1-default-pins";
+		main_uart6 = "/bus@f0000/serial@2860000";
+		mcu_spi1 = "/bus@f0000/bus@4000000/spi@4b10000";
+		hat_22_audio = "/bus@f0000/pinctrl@f4000/hat-22-audio-pins";
+		ecap2 = "/bus@f0000/pwm@23120000";
+		dmss_csi = "/bus@f0000/bus@4e000000";
+		hat_18_gpio_pd = "/bus@f0000/bus@4000000/pinctrl@4084000/hat-18-gpio-pd-pins";
+	};
+
+	hat-38-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xb3>;
+		gpio-line-names = "GPIO20";
+		beagle-gpio-pi = "GPIO20";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0a 0x00>;
+	};
+
+	hat-33-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa6>;
+		gpio-line-names = "GPIO13";
+		beagle-gpio-pi = "GPIO13";
+		compatible = "gpio-single";
+		gpios = <0x36 0x12 0x00>;
+	};
+
+	hat-10-uart1-rxd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x75>;
+		gpio-line-names = "GPIO15";
+		beagle-gpio-pi = "GPIO15";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0d 0x00>;
+	};
+
+	reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+		phandle = <0x199>;
+
+		main-r5fss-memory-region@a2100000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa2100000 0x00 0xf00000>;
+			phandle = <0x4e>;
+			no-map;
+		};
+
+		linux,cma {
+			linux,cma-default;
+			compatible = "shared-dma-pool";
+			size = <0x00 0x38000000>;
+			reusable;
+		};
+
+		mcu-r5fss-memory-region@a1100000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa1100000 0x00 0xf00000>;
+			phandle = <0x0e>;
+			no-map;
+		};
+
+		c7x-dma-memory@a3000000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa3000000 0x00 0x100000>;
+			phandle = <0x51>;
+			no-map;
+		};
+
+		c7x-memory@a3100000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa3100000 0x00 0xf00000>;
+			phandle = <0x52>;
+			no-map;
+		};
+
+		c7x-dma-memory@a4000000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa4000000 0x00 0x100000>;
+			phandle = <0x54>;
+			no-map;
+		};
+
+		c7x-memory@a4100000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa4100000 0x00 0xf00000>;
+			phandle = <0x55>;
+			no-map;
+		};
+
+		r5f-memory@a0100000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa0100000 0x00 0xf00000>;
+			phandle = <0x17>;
+			no-map;
+		};
+
+		optee@9e800000 {
+			reg = <0x00 0x9e800000 0x00 0x1800000>;
+			phandle = <0x19b>;
+			no-map;
+		};
+
+		main-r5fss-dma-memory-region@a2000000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa2000000 0x00 0x100000>;
+			phandle = <0x4d>;
+			no-map;
+		};
+
+		r5f-dma-memory@a0000000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa0000000 0x00 0x100000>;
+			phandle = <0x16>;
+			no-map;
+		};
+
+		tfa@9e780000 {
+			reg = <0x00 0x9e780000 0x00 0x80000>;
+			phandle = <0x19a>;
+			no-map;
+		};
+
+		ipc-memories@a5000000 {
+			alignment = <0x1000>;
+			reg = <0x00 0xa5000000 0x00 0x1c00000>;
+			phandle = <0x19c>;
+			no-map;
+		};
+
+		mcu-r5fss-dma-memory-region@a1000000 {
+			compatible = "shared-dma-pool";
+			reg = <0x00 0xa1000000 0x00 0x100000>;
+			phandle = <0x0d>;
+			no-map;
+		};
+	};
+
+	connector-hdmi {
+		label = "hdmi";
+		type = "d";
+		compatible = "hdmi-connector";
+		phandle = <0x19f>;
+
+		port {
+
+			endpoint {
+				remote-endpoint = <0xbc>;
+				phandle = <0x2d>;
+			};
+		};
+	};
+
+	hat-21-gpio {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x8e>;
+		gpio-line-names = "GPIO9";
+		beagle-gpio-pi = "GPIO9";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x04 0x00>;
+	};
+
+	hat-19-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x8d>;
+		gpio-line-names = "GPIO10";
+		beagle-gpio-pi = "GPIO10";
+		compatible = "gpio-single";
+		gpios = <0x2b 0x03 0x00>;
+	};
+
+	hat-10-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x77>;
+		gpio-line-names = "GPIO15";
+		beagle-gpio-pi = "GPIO15";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0d 0x00>;
+	};
+
+	hat-31-gpio-pu {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa1>;
+		gpio-line-names = "GPIO6";
+		beagle-gpio-pi = "GPIO6";
+		compatible = "gpio-single";
+		gpios = <0x36 0x11 0x00>;
+	};
+
+	hat-12-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0x7e>;
+		gpio-line-names = "GPIO18";
+		beagle-gpio-pi = "GPIO18";
+		compatible = "gpio-single";
+		gpios = <0x36 0x0b 0x00>;
+	};
+
+	hat-33-gpio-pd {
+		pinctrl-names = "default";
+		pinctrl-0 = <0xa8>;
+		gpio-line-names = "GPIO13";
+		beagle-gpio-pi = "GPIO13";
+		compatible = "gpio-single";
+		gpios = <0x36 0x12 0x00>;
+	};
+};

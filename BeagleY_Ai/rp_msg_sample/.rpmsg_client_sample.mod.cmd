@@ -1,0 +1,1 @@
+cmd_/home/beagle/rp_msg_sample/rpmsg_client_sample.mod := printf '%s\n'   rpmsg_client_sample.o | awk '!x[$$0]++ { print("/home/beagle/rp_msg_sample/"$$0) }' > /home/beagle/rp_msg_sample/rpmsg_client_sample.mod

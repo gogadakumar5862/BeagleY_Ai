@@ -1,0 +1,1 @@
+cmd_/home/beagle/rp_msg_sample/rpmsg_client_sample.ko := ld -r -EL  -maarch64elf -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T scripts/module.lds -o /home/beagle/rp_msg_sample/rpmsg_client_sample.ko /home/beagle/rp_msg_sample/rpmsg_client_sample.o /home/beagle/rp_msg_sample/rpmsg_client_sample.mod.o;  true
